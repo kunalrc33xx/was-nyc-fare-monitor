@@ -75,6 +75,7 @@ input[type="range"] { accent-color: var(--accent); width: 140px; }
 .chart { position: relative; height: 350px; min-width: 0; }
 .curve-chart-wrap .chart { height: 540px; }
 .grid2 > .panel { align-content: start; }
+section[data-view="door-to-door"] .grid2 > .panel:has(> .scroll) { align-self: start; }
 .chart.short { height: 270px; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.85rem; color: var(--muted); }
 .legend-toggle { display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line); border-radius:8px; padding:7px 10px; background:rgba(255,255,255,.055); color:var(--fg); font:500 .82rem var(--font-body); cursor:pointer; transition:opacity .15s,background .15s,border-color .15s; }
