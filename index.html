@@ -6,32 +6,32 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
 /* Layout: a night-time departure board. Deep navy ground, glassy panels, one view at a time under a sticky route header.
    Single dark look by design (Roy, Nov 23). */
 :root {
   color-scheme: dark;
-  --bg: #0a1020; --bg-2: #0e1630; --panel: #111a2e; --panel-2: #16213b; --line: #233152; --line-soft: #1a2643;
-  --fg: #eef2f9; --muted: #9aa8c2; --faint: #6d7b96;
-  --accent: #6fb1ff;
-  --acela: #3987e5; --ner: #d95926; --air: #199e70; --bus: #c98500;
+  --bg: #18263b; --bg-2: #20324b; --panel: #24364f; --panel-2: #2b405c; --line: #405875; --line-soft: #344b67;
+  --fg: #f0f5fb; --muted: #c1cede; --faint: #9eafc4;
+  --accent: #a8d0ff;
+  --acela: #4d91dc; --ner: #83b5e8; --air: #d96b70; --bus: #3caa78;
   --cheap: #0ca30c; --dear: #e34948; --mid: #383835;
   --good: #0ca30c; --warn: #fab219; --bad: #e66767;
-  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
 * { box-sizing: border-box; }
 html { background: var(--bg); }
 body { margin: 0; color: var(--fg); font: 15px/1.55 var(--font-body);
-  background: radial-gradient(1200px 500px at 85% -10%, rgba(57, 135, 229, 0.16), transparent 60%),
-              radial-gradient(900px 420px at -10% 10%, rgba(25, 158, 112, 0.10), transparent 60%), var(--bg);
+  background: radial-gradient(1200px 500px at 85% -10%, rgba(105, 166, 231, 0.20), transparent 60%),
+              radial-gradient(900px 420px at -10% 10%, rgba(79, 177, 133, 0.12), transparent 60%), var(--bg);
   background-attachment: fixed; min-height: 100vh; }
 [hidden] { display: none !important; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg-2); }
 .wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(10, 16, 32, 0.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(24, 38, 59, 0.90); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding-block: 14px 8px; }
 h1 { font: 700 1.4rem/1.2 var(--font-display); margin: 0; letter-spacing: -0.01em; }
 .line { display: flex; align-items: center; gap: 8px; font: 600 0.78rem var(--font-mono); color: var(--muted); letter-spacing: 0.06em; }
@@ -72,10 +72,30 @@ p { margin: 0; max-width: 74ch; }
 .chips button:hover { color: var(--fg); }
 .chips button[aria-pressed="true"] { background: var(--accent); color: #06101f; font-weight: 600; }
 input[type="range"] { accent-color: var(--accent); width: 140px; }
-.chart { position: relative; height: 350px; min-width: 0; }
+.chart { position: relative; height: 540px; min-width: 0; }
 .chart.short { height: 270px; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.85rem; color: var(--muted); }
-.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.85rem; color: var(--muted); }
+.legend-toggle { display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line); border-radius:8px; padding:7px 10px; background:rgba(255,255,255,.055); color:var(--fg); font:500 .82rem var(--font-body); cursor:pointer; transition:opacity .15s,background .15s,border-color .15s; }
+.legend-toggle:hover { background:rgba(255,255,255,.11); }
+.legend-toggle[aria-pressed="false"] { opacity:.48; background:transparent; }
+.legend-toggle i { flex:none; display:inline-block; width:24px; height:3px; border-radius:3px; }
+/* Compact provider toggles across the top; chart remains fixed-width and responsive. */
+.curve-tools { display:grid; gap:8px; padding:10px 12px; border:1px solid var(--line-soft); border-radius:10px; background:rgba(10,20,36,.16); }
+.curve-tools-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.curve-tools-head strong { font-size:.84rem; }
+.curve-tools-head p { color:var(--muted); font-size:.74rem; }
+.legend-actions { display:flex; gap:6px; }
+.legend-actions button { border:1px solid var(--line); border-radius:7px; padding:5px 9px; background:var(--panel-2); color:var(--fg); font:600 .72rem var(--font-body); cursor:pointer; }
+.legend-actions button:hover { background:var(--bg-2); }
+.legend-scroll { width:100%; overflow:visible; padding:2px 0 6px; }
+.legend-groups { display:flex; align-items:center; flex-wrap:wrap; gap:10px 14px; width:100%; }
+.legend-group { display:flex; align-items:center; flex-wrap:wrap; gap:6px; padding:0; border:0; background:transparent; }
+.legend-group h3 { font:600 .66rem var(--font-mono); color:var(--muted); letter-spacing:.07em; text-transform:uppercase; white-space:nowrap; margin-right:2px; }
+.legend-group .legend-toggle { width:auto; justify-content:flex-start; white-space:nowrap; line-height:1.15; min-height:30px; padding:5px 9px; border-radius:999px; font-size:.76rem; }
+.legend-group .legend-toggle i { width:17px; height:3px; }
+.curve-chart-wrap { padding:8px 8px 4px; border:1px solid var(--line-soft); border-radius:12px; background:rgba(10,20,36,.14); }
+.curve-chart-scroll { width:100%; overflow:visible; }
+.curve-chart-scroll .chart { width:100%; height:540px; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
 th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }
@@ -105,6 +125,120 @@ td.num, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-num
 .verdict { font-size: 1rem; }
 footer { border-top: 1px solid var(--line); padding-block: 20px 32px; color: var(--faint); font-size: 0.82rem; display: grid; gap: 8px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* --- Overview refresh: editorial transit intelligence --- */
+:root {
+  --accent: #8fc5ff;
+  --rail-glow: rgba(74, 145, 235, .18);
+  --air-glow: rgba(63, 190, 164, .15);
+  --bus-glow: rgba(236, 173, 83, .15);
+  --car-glow: rgba(177, 151, 235, .15);
+}
+.head h1 { font-size: 1.12rem; letter-spacing: -.035em; }
+.head { padding-block: 16px 10px; }
+main { padding-top: 30px; gap: 26px; }
+section[data-view="overview"] { gap: 22px; }
+.overview-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 270px; padding: clamp(24px, 4vw, 42px);
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(240px, .8fr);
+  gap: 28px; align-items: center; border: 1px solid #2a4167; border-radius: 20px;
+  background: radial-gradient(ellipse at 78% 48%, rgba(76,139,220,.22), transparent 42%),
+              linear-gradient(125deg, #142440 0%, #101b31 52%, #101b2b 100%);
+  box-shadow: 0 22px 60px rgba(0,0,0,.26);
+}
+.overview-hero::before { content:""; position:absolute; inset:0; z-index:-1; opacity:.23;
+  background-image: linear-gradient(rgba(151,185,230,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(151,185,230,.12) 1px, transparent 1px);
+  background-size: 34px 34px; mask-image: linear-gradient(90deg, transparent, #000 70%); }
+.hero-copy { display:grid; gap:13px; max-width:650px; }
+.hero-kicker { display:flex; align-items:center; gap:9px; color:#a9c9ef; font:600 .7rem var(--font-mono); letter-spacing:.14em; text-transform:uppercase; }
+.hero-kicker::before { content:""; width:22px; height:2px; background:#83baff; box-shadow:0 0 12px #83baff; }
+.hero-title { font:700 clamp(2rem,4.4vw,3.55rem)/1.02 var(--font-display); letter-spacing:-.055em; max-width:680px; }
+.hero-title em { color:#8fc5ff; font-style:normal; }
+.hero-copy p { color:#b2bfd4; max-width:62ch; font-size:.98rem; line-height:1.7; }
+.hero-meta { display:flex; flex-wrap:wrap; gap:9px; margin-top:5px; }
+.hero-meta span { border:1px solid rgba(159,190,231,.2); background:rgba(7,15,29,.25); padding:6px 10px; border-radius:7px; color:#c5d2e5; font:500 .69rem var(--font-mono); letter-spacing:.04em; }
+.route-visual { position:relative; min-height:170px; display:flex; flex-direction:column; justify-content:center; padding:14px 8px; }
+.route-line { position:relative; height:2px; margin:0 26px; background:linear-gradient(90deg,#3987e5,#55c4b0 55%,#d5a35b); box-shadow:0 0 18px rgba(111,177,255,.25); }
+.route-line::before,.route-line::after { content:""; position:absolute; top:50%; width:11px; height:11px; border:2px solid #b9d9ff; background:#142440; border-radius:50%; transform:translateY(-50%); }
+.route-line::before { left:0; } .route-line::after { right:0; }
+.route-node { position:absolute; top:50%; transform:translateY(-50%); width:100%; display:flex; justify-content:space-between; pointer-events:none; }
+.route-node span { margin-top:24px; color:#dbe8fa; font:600 .76rem var(--font-mono); letter-spacing:.08em; }
+.route-node span:last-child { text-align:right; }
+.route-caption { margin:58px 26px 0; display:flex; justify-content:space-between; color:#879bb9; font-size:.72rem; }
+.route-caption b { color:#c7d8ef; font-weight:600; }
+.mode-section { display:grid; gap:13px; }
+.mode-heading { display:flex; justify-content:space-between; align-items:end; gap:14px; }
+.mode-heading h2 { font-size:1.2rem; }
+.mode-heading p { color:var(--muted); font-size:.82rem; }
+.mode-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; }
+.mode-card { --mode-accent:#8fc5ff; position:relative; overflow:hidden; min-width:0; border:1px solid var(--line); border-radius:14px;
+  background:linear-gradient(155deg,rgba(26,42,69,.94),rgba(15,24,42,.98)); padding:13px; display:grid; gap:11px; transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+.mode-card:hover { transform:translateY(-3px); border-color:color-mix(in srgb,var(--mode-accent) 55%,var(--line)); box-shadow:0 12px 30px rgba(0,0,0,.2); }
+.mode-card.rail { --mode-accent:#78b6ff; }
+.mode-card.air { --mode-accent:#69d0b4; }
+.mode-card.bus { --mode-accent:#e9b56b; }
+.mode-card.car { --mode-accent:#b9a2f0; }
+.mode-art { min-height:116px; position:relative; display:grid; place-items:center; overflow:hidden; border:1px dashed color-mix(in srgb,var(--mode-accent) 45%,transparent); border-radius:10px;
+  background:radial-gradient(ellipse at 50% 85%,color-mix(in srgb,var(--mode-accent) 20%,transparent),transparent 66%),rgba(5,12,24,.28); }
+.mode-photo { width:100%; height:100%; min-height:116px; object-fit:cover; display:block; border-radius:9px; }
+.mode-art:has(.mode-photo) { border-style:solid; }
+.mode-art::before,.mode-art::after { content:""; position:absolute; border:1px solid color-mix(in srgb,var(--mode-accent) 20%,transparent); border-radius:50%; width:150px; height:150px; }
+.mode-art::after { width:205px; height:205px; }
+.mode-glyph { z-index:1; font-size:3.25rem; line-height:1; filter:drop-shadow(0 7px 16px rgba(0,0,0,.35)); }
+.mode-art-label { position:absolute; z-index:2; bottom:8px; left:9px; right:9px; text-align:center; color:color-mix(in srgb,var(--mode-accent) 85%,white); font:600 .57rem var(--font-mono); letter-spacing:.12em; text-transform:uppercase; }
+.mode-card h3 { font-size:1rem; }
+.mode-card p { color:var(--muted); font-size:.77rem; line-height:1.5; min-height:36px; }
+.mode-link { display:flex; align-items:center; justify-content:space-between; color:var(--mode-accent); text-decoration:none; font-size:.76rem; font-weight:600; padding-top:8px; border-top:1px solid var(--line-soft); }
+.mode-link span:last-child { font-size:1rem; transition:transform .2s; }
+.mode-link:hover span:last-child { transform:translateX(4px); }
+.overview-context { display:grid; grid-template-columns:1.15fr .85fr; gap:13px; }
+.context-card { padding:18px 20px; border:1px solid var(--line); border-radius:13px; background:rgba(17,26,46,.72); display:grid; gap:8px; }
+.context-card .eyebrow { font-size:.65rem; }
+.context-card h3 { font-size:1.02rem; }
+.context-card p { color:var(--muted); font-size:.82rem; line-height:1.65; }
+.context-stat { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+.context-stat span { color:#c5d5eb; border:1px solid var(--line); background:rgba(7,14,27,.3); border-radius:7px; padding:5px 8px; font:500 .66rem var(--font-mono); }
+.panel { border-radius:16px; }
+.finding { background:rgba(255,255,255,.025); transition:background .2s,border-color .2s; }
+.finding:hover { background:rgba(111,177,255,.055); border-color:#31496e; }
+.tile { border-radius:13px; }
+@media(max-width:850px) { .mode-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .overview-hero { grid-template-columns:1fr; } .route-visual { min-height:125px; } }
+@media(max-width:560px) { .mode-grid,.overview-context { grid-template-columns:1fr; } .mode-art { min-height:100px; } .mode-heading { align-items:start; flex-direction:column; } .overview-hero { padding:23px 19px; } .hero-title { font-size:2.3rem; } }
+
+/* Refinement pass: calmer typography, clearer hierarchy, and consistent icon cues. */
+:root { --bg:#18263b; --bg-2:#20324b; --panel:#24364f; --panel-2:#2b405c; --fg:#f0f5fb; --muted:#c1cede; --faint:#9eafc4; --line:#405875; --line-soft:#344b67; }
+body { font-size:15px; letter-spacing:.002em; }
+h1,h2,h3 { color:#f0f5fb; }
+h2 { font-weight:650; letter-spacing:-.035em; }
+h3 { font-weight:650; letter-spacing:-.018em; }
+.lede { color:#aebbd0; }
+.panel { background:linear-gradient(180deg,rgba(48,68,94,.94),rgba(36,54,79,.97)); box-shadow:0 8px 24px rgba(4,12,24,.16); }
+.overview-context { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; }
+.context-card { height:100%; background:rgba(19,30,49,.82); }
+.context-card p { color:#b1bfd2; }
+.context-card h3 { color:#d7e1ef; }
+.context-stat span { color:#b9c8dc; }
+#kpis .tile .v { color:#d6e2f1; }
+#findings .finding { background:rgba(17,29,48,.68); border-color:#2a3a55; }
+#findings .finding h3 { color:#d3deec; }
+#findings .finding p { color:#aebbd0; }
+#findings .finding .tag { color:#9aaac0; }
+#findings .finding a { color:#91bff0; }
+#findings .finding:hover { background:rgba(29,46,72,.72); border-color:#405675; }
+.finding-top { display:flex; align-items:center; gap:9px; margin-bottom:2px; }
+.finding-icon { display:inline-grid; place-items:center; width:30px; height:30px; flex:0 0 30px; border:1px solid rgba(143,197,255,.22); border-radius:9px; background:rgba(111,177,255,.09); color:#a9cef5; font:600 1rem/1 var(--font-body); }
+#findings .finding { gap:8px; }
+#findings .finding .tag { letter-spacing:.09em; }
+.nav-icon { display:inline-block; min-width:1.15em; margin-right:3px; color:#8fb8e7; font-size:1rem; text-align:center; }
+.section-icon { display:inline-grid; place-items:center; width:20px; height:20px; margin-right:5px; border:1px solid rgba(143,197,255,.25); border-radius:6px; background:rgba(111,177,255,.08); color:#9dc7f2; font:600 .78rem/1 var(--font-body); vertical-align:-2px; }
+.eyebrow { color:#9fc5ee; letter-spacing:.105em; }
+.mode-card h3 { color:#dce5f1; }
+.mode-card p { color:#afbdd0; }
+.tile .k, th { color:#aebbd0; }
+.note { color:#aebbd0; }
+@media(max-width:560px) { .overview-context { grid-template-columns:1fr; } }
+
 </style>
 
 <header>
@@ -114,12 +248,12 @@ footer { border-top: 1px solid var(--line); padding-block: 20px 32px; color: var
       <span class="line" aria-label="Washington to New York"><span class="stop">WAS</span><span class="track"></span><span class="stop">NYP</span> rail · air · bus · car</span>
     </div>
     <nav id="tabs" aria-label="Views">
-      <a href="#overview">Overview</a>
-      <a href="#booking-curves">Booking curves</a>
-      <a href="#when-to-travel">Day and time</a>
-      <a href="#acela-ner">Acela vs NER</a>
-      <a href="#door-to-door">Door to door</a>
-      <a href="#car">Car or train</a>
+      <a href="#overview"><span class="nav-icon" aria-hidden="true">⌂</span> Overview</a>
+      <a href="#booking-curves"><span class="nav-icon" aria-hidden="true">↗</span> Booking curves</a>
+      <a href="#when-to-travel"><span class="nav-icon" aria-hidden="true">◷</span> Day and time</a>
+      <a href="#acela-ner"><span class="nav-icon" aria-hidden="true">⇄</span> Acela vs NER</a>
+      <a href="#door-to-door"><span class="nav-icon" aria-hidden="true">⌖</span> Door to door</a>
+      <a href="#car"><span class="nav-icon" aria-hidden="true">🚘</span> Car or train</a>
     </nav>
   </div>
 </header>
@@ -127,6 +261,50 @@ footer { border-top: 1px solid var(--line); padding-block: 20px 32px; color: var
 <main class="wrap">
 
 <section data-view="overview">
+  <div class="overview-hero">
+    <div class="hero-copy">
+      <div class="hero-kicker">The Washington · New York corridor</div>
+      <div class="hero-title">One corridor.<br><em>Four ways</em> to get there.</div>
+      <p>A closer look at what it costs to travel between Washington, DC and New York City, and how those prices change as departure gets closer. Compare rail, air, bus, and driving through the lens of fares, timing, and the full door-to-door journey.</p>
+      <div class="hero-meta"><span>WAS → NYP / NYC</span><span>PUBLIC FARE OBSERVATIONS</span><span>ONE-WAY · ONE ADULT</span></div>
+    </div>
+    <div class="route-visual" aria-label="Illustrative route from Washington to New York">
+      <div class="route-line"><div class="route-node"><span>WAS</span><span>NYP</span></div></div>
+      <div class="route-caption"><span><b>WASHINGTON, DC</b><br>Union Station</span><span style="text-align:right"><b>NEW YORK CITY</b><br>Moynihan / Midtown</span></div>
+    </div>
+  </div>
+
+  <div class="mode-section">
+    <div class="mode-heading"><div><div class="eyebrow">Four ways north</div><h2>Choose your way to New York</h2></div><p>Each mode brings a different trade-off in price, time, and convenience.</p></div>
+    <div class="mode-grid">
+      <article class="mode-card rail">
+        <img class="mode-photo" src="images/amtrak.jpeg" alt="Amtrak train on the Northeast Corridor" loading="lazy">
+        <h3>Rail</h3><p>Acela and Northeast Regional fares, including the premium between service classes.</p>
+        <a class="mode-link" href="#booking-curves"><span>Explore rail fares</span><span>↗</span></a>
+      </article>
+      <article class="mode-card air">
+        <img class="mode-photo" src="images/air.jpg" alt="Passenger aircraft at an airport" loading="lazy">
+        <h3>Air</h3><p>Nonstop flight prices and the time involved in getting between city centers.</p>
+        <a class="mode-link" href="#door-to-door"><span>Explore air comparison</span><span>↗</span></a>
+      </article>
+      <article class="mode-card bus">
+        <img class="mode-photo" src="images/bus.png" alt="Intercity coach bus" loading="lazy">
+        <h3>Bus</h3><p>Direct intercity bus fares, including the booking fee used in the comparison.</p>
+        <a class="mode-link" href="#booking-curves"><span>Explore bus fares</span><span>↗</span></a>
+      </article>
+      <article class="mode-card car">
+        <img class="mode-photo" src="images/car.png" alt="Car traveling on an interstate highway" loading="lazy">
+        <h3>Driving</h3><p>A modeled round-trip cost that accounts for fuel, vehicle wear, tolls, and parking.</p>
+        <a class="mode-link" href="#car"><span>Compare car costs</span><span>↗</span></a>
+      </article>
+    </div>
+  </div>
+
+  <div class="overview-context">
+    <div class="context-card"><div class="eyebrow"><span class="section-icon" aria-hidden="true">✳</span> About this project</div><h3>A fare monitor for one of the Northeast's busiest travel corridors.</h3><p>This project collects publicly quoted fares over time to understand how different transportation options compete on the Washington–New York trip. Rather than treating the ticket price as the whole journey, the analysis also considers booking timing, departure patterns, door-to-door travel time, and the modeled cost of driving.</p></div>
+    <div class="context-card"><div class="eyebrow"><span class="section-icon" aria-hidden="true">▤</span> How to read the dashboard</div><h3>Prices are observations, not transactions.</h3><p>Fares represent prices offered during searches, not completed purchases or occupancy. Most comparisons use one-way fares for one adult; the car view is a modeled round trip. Use the tabs to explore booking curves, travel-day patterns, rail fare crossovers, and total trip trade-offs.</p><div class="context-stat"><span>RAIL · AIR · BUS</span><span>CAR COST MODEL</span><span>MEDIAN FARES</span></div></div>
+  </div>
+
   <div class="tiles" id="kpis"></div>
   <div class="panel">
     <div>
@@ -140,7 +318,7 @@ footer { border-top: 1px solid var(--line); padding-block: 20px 32px; color: var
 
 <section data-view="booking-curves" hidden>
   <div>
-    <div class="eyebrow">Booking curves</div>
+    <div class="eyebrow"><span class="section-icon" aria-hidden="true">↗</span> Booking curves</div>
     <h2>How fares move as departure gets closer</h2>
     <p class="lede">Median one-way fare for one adult, by days before departure, one direction at a time. Each search day counts each train, flight or bus once.</p>
   </div>
@@ -150,15 +328,21 @@ footer { border-top: 1px solid var(--line); padding-block: 20px 32px; color: var
       <div class="ctl"><span>Travel day</span><div class="chips" data-group="cDay"></div></div>
       <div class="ctl"><span>Travel dates</span><div class="chips" data-group="cPeriod"></div></div>
     </div>
-    <div class="legend" id="curveLegend"></div>
-    <div class="chart"><canvas id="curveChart" aria-label="Median fare by days before departure"></canvas></div>
+    <div class="curve-tools">
+      <div class="curve-tools-head">
+        <div><strong>Choose which fare lines to compare</strong><p>Select providers across the top to show or hide their lines.</p></div>
+        <div class="legend-actions"><button type="button" id="showAllLines">Show all</button><button type="button" id="hideAllLines">Hide all</button></div>
+      </div>
+      <div class="legend-scroll"><div class="legend-groups" id="curveLegend"></div></div>
+    </div>
+    <div class="curve-chart-wrap"><div class="chart"><canvas id="curveChart" aria-label="Median fare by days before departure"></canvas></div></div>
     <p class="note" id="curveNote"></p>
   </div>
 </section>
 
 <section data-view="when-to-travel" hidden>
   <div>
-    <div class="eyebrow">Day and time</div>
+    <div class="eyebrow"><span class="section-icon" aria-hidden="true">◷</span> Day and time</div>
     <h2>When each mode is cheapest and most expensive</h2>
     <p class="lede">Median one-way fare by travel day and departure time, normal travel dates, both directions.</p>
   </div>
@@ -175,7 +359,7 @@ footer { border-top: 1px solid var(--line); padding-block: 20px 32px; color: var
 
 <section data-view="acela-ner" hidden>
   <div>
-    <div class="eyebrow">Acela vs Northeast Regional</div>
+    <div class="eyebrow"><span class="section-icon" aria-hidden="true">⇄</span> Acela vs Northeast Regional</div>
     <h2>When Acela costs the same as or less than the NER beside it</h2>
     <p class="lede">Each Acela is paired with the Northeast Regional (NER) leaving closest to it, within an hour, on the same travel date and search day. Acela Business is Acela's base fare, so it's compared with NER Coach.</p>
   </div>
@@ -202,7 +386,7 @@ footer { border-top: 1px solid var(--line); padding-block: 20px 32px; color: var
 
 <section data-view="door-to-door" hidden>
   <div>
-    <div class="eyebrow">Door to door</div>
+    <div class="eyebrow"><span class="section-icon" aria-hidden="true">⌖</span> Door to door</div>
     <h2>Downtown DC to Midtown Manhattan</h2>
     <p class="lede">Scheduled ride time plus getting to the station or airport, arriving before departure, getting out, and getting into the city. Public transit at both ends, carry-on only. Hover a bar to see each part.</p>
   </div>
@@ -232,7 +416,7 @@ footer { border-top: 1px solid var(--line); padding-block: 20px 32px; color: var
 
 <section data-view="car" hidden>
   <div>
-    <div class="eyebrow">Car or train</div>
+    <div class="eyebrow"><span class="section-icon" aria-hidden="true">🚘</span> Car or train</div>
     <h2>A round-trip cost check</h2>
     <p class="lede">Change the trip to see who comes out cheaper. Rail and bus use the median scraped fare for the booking window chosen.</p>
   </div>
@@ -261,14 +445,28 @@ footer { border-top: 1px solid var(--line); padding-block: 20px 32px; color: var
 <script>
 const D = {"coverage":{"search_cutoff":"2026-11-27","rows":{"Rail":787498,"Air":118592,"Bus":200131},"first_search":{"Rail":"2026-10-26","Air":"2026-10-09","Bus":"2026-10-26"},"built":"2026-11-30"},"curves":{"Acela Business|all|all|normal":[327.0,327.0,327.0,298.5,270.0,270.0,250.0,216.0,216.0,173.0,173.0,173.0,173.0,173.0,173.0,173.0,156.0,173.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,137.0],"Acela Business|all|all|holiday":[270.0,270.0,270.0,270.0,270.0,270.0,270.0,216.0,216.0,270.0,243.0,270.0,270.0,270.0,270.0,218.75,229.5,256.5,216.0,216.0,173.0,173.0,173.0,173.0,173.0,139.0,139.0,139.0],"Acela Business|all|weekday|normal":[327.0,327.0,327.0,298.5,270.0,243.0,243.0,216.0,204.5,173.0,173.0,139.0,173.0,173.0,173.0,173.0,139.0,164.5,139.0,139.0,139.0,139.0,139.0,139.0,139.0,137.0,137.0,137.0],"Acela Business|all|weekday|holiday":[270.0,216.0,243.0,216.0,216.0,243.0,216.0,173.0,216.0,216.0,216.0,216.0,216.0,270.0,216.0,216.0,216.0,216.0,173.0,173.0,156.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0],"Acela Business|all|weekend|normal":[327.0,270.0,327.0,270.0,270.0,270.0,270.0,216.0,250.0,270.0,270.0,216.0,229.5,216.0,216.0,186.0,173.0,173.0,173.0,173.0,173.0,173.0,139.0,139.0,173.0,173.0,139.0,139.0],"Acela Business|all|weekend|holiday":[327.0,409.0,409.0,368.0,327.0,327.0,327.0,327.0,409.0,409.0,409.0,327.0,327.0,409.0,409.0,368.0,409.0,409.0,409.0,409.0,409.0,409.0,409.0,409.0,327.0,270.0,270.0,216.0],"Acela Business|WAS-NYC|all|normal":[327.0,327.0,327.0,298.5,270.75,270.0,250.0,221.5,216.0,173.0,173.0,173.0,173.0,173.0,173.0,173.0,173.0,173.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,137.0],"Acela Business|WAS-NYC|all|holiday":[216.0,243.0,270.0,270.0,270.0,270.0,270.0,194.5,256.5,243.0,216.0,270.0,270.0,270.0,270.0,270.0,216.0,256.5,216.0,205.25,173.0,173.0,173.0,139.0,139.0,139.0,139.0,139.0],"Acela Business|WAS-NYC|weekday|normal":[327.0,327.0,327.0,298.5,270.0,270.0,243.0,216.0,216.0,173.0,173.0,156.0,173.0,173.0,173.0,173.0,173.0,173.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,137.0,137.0],"Acela Business|WAS-NYC|weekday|holiday":[216.0,216.0,216.0,216.0,173.0,270.0,173.0,139.0,216.0,173.0,216.0,216.0,216.0,216.0,216.0,194.5,173.0,177.5,173.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0],"Acela Business|WAS-NYC|weekend|normal":[327.0,327.0,327.0,284.25,298.5,270.0,270.0,270.0,218.75,270.0,270.0,256.5,243.0,216.0,216.0,216.0,173.0,173.0,173.0,173.0,173.0,173.0,173.0,139.0,139.0,139.0,139.0,139.0],"Acela Business|WAS-NYC|weekend|holiday":[327.0,409.0,409.0,368.0,333.25,327.0,327.0,327.0,409.0,498.0,409.0,327.0,327.0,409.0,409.0,409.0,409.0,409.0,409.0,409.0,409.0,409.0,409.0,409.0,327.0,327.0,294.25,270.0],"Acela Business|NYC-WAS|all|normal":[327.0,298.5,327.0,270.0,270.0,243.0,250.0,216.0,216.0,173.0,173.0,156.0,173.0,173.0,173.0,173.0,139.0,156.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0],"Acela Business|NYC-WAS|all|holiday":[327.0,327.0,270.0,270.0,270.0,270.0,270.0,216.0,216.0,327.0,270.0,270.0,270.0,270.0,270.0,216.0,270.0,243.0,216.0,216.0,210.25,173.0,173.0,173.0,173.0,139.0,139.0,139.0],"Acela Business|NYC-WAS|weekday|normal":[327.0,298.5,327.0,298.5,298.5,216.0,238.0,216.0,173.0,159.75,139.0,139.0,173.0,173.0,139.0,156.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,137.0,137.0,131.25],"Acela Business|NYC-WAS|weekday|holiday":[327.0,298.5,270.0,270.0,243.0,216.0,216.0,216.0,216.0,270.0,216.0,216.0,216.0,270.0,229.5,216.0,216.0,216.0,216.0,173.0,173.0,173.0,173.0,164.5,139.0,139.0,139.0,139.0],"Acela Business|NYC-WAS|weekend|normal":[327.0,270.0,270.0,216.0,270.0,270.0,270.0,216.0,270.0,270.0,233.0,216.0,216.0,216.0,205.25,173.0,173.0,204.5,216.0,173.0,173.0,216.0,139.0,139.0,270.0,270.0,270.0,173.0],"Acela Business|NYC-WAS|weekend|holiday":[327.0,409.0,327.0,347.5,327.0,327.0,327.0,327.0,409.0,327.0,453.5,409.0,327.0,409.0,409.0,327.0,409.0,409.0,409.0,409.0,409.0,409.0,347.5,327.0,327.0,270.0,216.0,173.0],"NER Coach|all|all|normal":[155.0,155.0,155.0,155.0,155.0,135.5,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,82.0,82.0,82.0,82.0,82.0,82.0,64.0,64.0,64.0],"NER Coach|all|all|holiday":[240.0,240.0,197.0,197.0,197.0,197.0,197.0,197.0,197.0,197.0,197.0,197.0,197.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0],"NER Coach|all|weekday|normal":[155.0,155.0,155.0,155.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,99.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,64.0,64.0,64.0,64.0,64.0],"NER Coach|all|weekday|holiday":[240.0,197.0,197.0,197.0,155.0,176.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,125.75,116.0,116.0,116.0],"NER Coach|all|weekend|normal":[197.0,197.0,197.0,197.0,197.0,197.0,197.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,116.0,116.0,116.0,116.0,116.0,116.0],"NER Coach|all|weekend|holiday":[294.0,294.0,240.0,245.5,294.0,294.0,294.0,294.0,294.0,294.0,240.0,240.0,240.0,229.25,197.0,240.0,240.0,240.0,240.0,240.0,197.25,197.0,240.0,240.0,240.0,240.0,240.0,240.0],"NER Coach|WAS-NYC|all|normal":[155.0,155.0,155.0,155.0,155.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,64.0],"NER Coach|WAS-NYC|all|holiday":[197.5,197.0,197.0,197.0,197.0,197.0,176.0,155.0,197.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0],"NER Coach|WAS-NYC|weekday|normal":[155.0,155.0,155.0,155.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,82.0,107.5,82.0,82.0,116.0,82.0,82.0,82.0,82.0,82.0,82.0,76.0,82.0,64.0,64.0,64.0],"NER Coach|WAS-NYC|weekday|holiday":[186.5,155.0,176.0,155.0,155.0,197.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,117.25,135.5,125.75,145.25,135.5,125.75,116.0,135.5,125.75,116.0,116.0,116.0,116.0,116.0],"NER Coach|WAS-NYC|weekend|normal":[197.0,197.0,197.0,197.0,197.0,197.0,197.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,127.0,135.5,155.0,155.0,155.0,116.0,116.0,116.0,116.0,116.0,116.0],"NER Coach|WAS-NYC|weekend|holiday":[294.0,294.0,240.0,245.5,294.0,294.0,294.0,294.0,294.0,294.0,240.0,240.0,240.0,240.0,197.0,240.0,240.0,240.0,240.0,240.0,208.0,218.5,240.0,240.0,240.0,240.0,240.0,240.0],"NER Coach|NYC-WAS|all|normal":[155.0,155.0,155.0,155.0,155.0,155.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,82.0,82.0,82.0,82.0,82.0,70.0,64.0,64.0,64.0],"NER Coach|NYC-WAS|all|holiday":[294.0,240.0,218.5,197.0,240.0,197.0,218.5,197.0,197.0,240.0,197.0,197.0,197.0,197.0,156.5,155.0,165.5,155.0,155.0,155.0,155.0,155.0,186.5,155.0,155.0,155.0,155.0,155.0],"NER Coach|NYC-WAS|weekday|normal":[155.0,155.0,155.0,155.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,64.0,64.0,58.0,58.0,58.0],"NER Coach|NYC-WAS|weekday|holiday":[294.0,240.0,197.0,197.0,197.0,155.0,197.0,197.0,197.0,197.0,186.5,165.5,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,145.25,116.0,116.0],"NER Coach|NYC-WAS|weekend|normal":[197.0,197.0,197.0,197.0,166.25,176.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,116.0,155.0,155.0,155.0,155.0,155.0],"NER Coach|NYC-WAS|weekend|holiday":[240.0,267.0,240.0,197.0,294.0,294.0,294.0,294.0,267.0,294.0,240.0,240.0,240.0,218.5,197.5,197.0,218.5,218.5,267.0,245.5,197.0,197.0,240.0,240.0,240.0,240.0,240.0,240.0],"Air (nonstop)|all|all|normal":[218.0,213.0,218.0,213.0,213.0,213.0,213.0,184.0,184.0,208.0,184.0,198.5,213.0,159.0,159.0,159.0,159.0,159.0,159.0,137.0,139.0,149.0,149.0,149.0,149.0,149.0,149.0,139.0],"Air (nonstop)|all|all|holiday":[199.0,199.0,199.0,199.0,199.0,213.0,189.0,189.0,199.0,207.5,198.5,190.0,193.0,206.5,197.0,194.0,192.5,196.0,194.0,194.0,181.5,179.0,179.0,179.75,179.0,179.0,179.0,179.0],"Air (nonstop)|all|weekday|normal":[218.0,206.0,218.0,213.0,213.0,217.5,213.0,184.0,184.0,208.0,184.0,198.5,213.0,159.0,161.5,159.0,159.0,159.0,159.0,137.0,139.0,149.0,149.0,149.0,149.0,149.0,149.0,139.0],"Air (nonstop)|all|weekday|holiday":[199.0,199.0,199.0,199.0,199.0,199.0,165.0,179.0,189.0,189.0,189.0,184.0,184.0,179.0,171.5,164.25,160.5,166.5,174.0,171.5,151.0,153.5,154.0,164.0,154.0,164.0,164.0,164.0],"Air (nonstop)|all|weekend|normal":[218.0,213.0,218.0,213.0,218.0,213.0,214.0,165.0,165.0,213.0,160.0,160.0,160.0,159.0,129.0,130.0,129.0,129.0,126.5,124.0,149.0,124.0,124.0,124.0,134.0,134.0,134.0,139.0],"Air (nonstop)|all|weekend|holiday":[249.0,293.0,274.0,293.0,263.0,293.0,273.5,276.75,286.0,284.0,286.5,324.0,324.0,289.0,289.0,301.5,317.0,309.0,339.0,335.0,283.0,311.5,329.0,344.0,334.0,291.5,284.0,269.0],"Air (nonstop)|WAS-NYC|all|normal":[218.0,213.0,218.0,213.0,218.0,213.0,214.0,184.0,184.0,213.0,184.0,198.5,213.0,164.0,159.5,159.0,159.0,159.0,159.0,137.0,149.0,149.0,149.0,149.0,149.0,149.0,149.0,139.0],"Air (nonstop)|WAS-NYC|all|holiday":[199.0,199.0,199.0,199.0,199.0,199.0,164.0,165.5,189.0,189.0,189.0,184.0,184.0,164.0,154.0,154.0,149.0,166.25,162.75,169.25,151.0,151.0,149.0,154.0,154.0,164.0,161.5,164.0],"Air (nonstop)|WAS-NYC|weekday|normal":[218.0,206.0,218.0,213.0,213.0,232.5,214.0,184.0,184.0,213.0,184.0,198.5,213.0,169.0,161.5,159.0,159.0,159.0,159.0,137.0,149.0,149.0,149.0,149.0,149.0,149.0,149.0,139.0],"Air (nonstop)|WAS-NYC|weekday|holiday":[199.0,199.0,199.0,199.0,199.0,199.0,134.0,149.5,179.0,165.0,165.0,165.0,165.0,139.0,139.0,139.0,139.0,144.0,151.0,151.0,151.0,149.0,146.0,149.0,149.0,146.0,149.0,149.0],"Air (nonstop)|WAS-NYC|weekend|normal":[218.0,213.0,218.0,213.0,218.0,213.0,214.0,165.0,165.0,213.0,178.0,179.0,179.0,159.0,147.5,146.0,129.0,129.0,126.5,124.0,149.0,124.0,124.0,124.0,134.0,134.0,134.0,139.0],"Air (nonstop)|WAS-NYC|weekend|holiday":[249.0,271.0,240.0,240.0,243.0,243.0,243.0,243.0,243.0,246.0,241.5,236.0,285.0,279.0,279.0,281.5,281.75,279.0,278.5,279.0,278.0,278.0,279.0,267.0,268.75,266.0,250.0,249.0],"Air (nonstop)|NYC-WAS|all|normal":[218.0,213.0,218.0,213.0,213.0,213.0,210.25,184.0,184.0,208.0,184.0,198.5,213.0,159.0,159.0,159.0,159.0,159.0,159.0,137.0,139.0,149.0,149.0,149.0,149.0,149.0,149.0,139.0],"Air (nonstop)|NYC-WAS|all|holiday":[199.0,213.0,229.0,230.5,229.0,243.0,239.0,239.0,244.0,240.75,244.0,239.5,249.0,248.0,239.0,239.0,239.0,239.0,238.0,234.0,222.5,201.0,204.0,206.5,209.0,206.5,200.0,201.0],"Air (nonstop)|NYC-WAS|weekday|normal":[218.0,206.0,213.0,213.0,213.0,213.0,208.0,184.0,184.0,208.0,184.0,198.5,213.0,159.0,159.0,159.0,159.0,159.0,159.0,137.0,139.0,149.0,149.0,149.0,149.0,149.0,149.0,139.0],"Air (nonstop)|NYC-WAS|weekday|holiday":[199.0,199.0,199.0,199.0,199.0,226.0,209.0,224.0,234.0,233.0,231.0,235.0,234.0,227.0,221.75,225.0,216.75,214.75,209.0,207.5,194.0,182.0,185.0,184.0,180.0,179.0,179.0,179.0],"Air (nonstop)|NYC-WAS|weekend|normal":[218.0,213.0,218.0,213.0,218.0,213.0,217.0,165.0,165.0,214.0,160.0,160.0,160.0,169.0,129.0,129.0,129.0,129.0,124.0,124.0,149.0,124.0,124.0,124.0,134.0,134.0,134.0,141.0],"Air (nonstop)|NYC-WAS|weekend|holiday":[249.0,409.0,293.0,352.0,277.0,400.0,349.0,399.0,399.0,326.5,399.0,399.0,399.5,329.0,395.0,392.25,399.0,399.0,399.0,399.0,334.0,399.0,390.5,355.0,344.0,361.25,354.0,324.0],"Bus (direct)|all|all|normal":[49.48,58.98,44.98,54.98,41.98,51.98,40.48,45.98,45.98,38.98,44.98,42.98,42.98,36.98,42.98,42.98,46.48,47.98,47.98,47.98,34.98,47.98,46.98,47.98,47.98,47.98,47.98,34.98],"Bus (direct)|all|all|holiday":[71.98,93.48,74.98,75.98,72.48,73.98,71.98,73.98,71.48,67.48,65.48,63.98,61.98,58.98,58.73,57.98,56.98,55.98,53.98,55.98,53.98,55.98,56.98,55.98,53.98,53.98,53.98,53.98],"Bus (direct)|all|weekday|normal":[45.98,39.98,41.98,34.98,39.98,34.98,38.98,34.98,34.48,37.48,35.98,35.98,35.98,35.98,34.98,34.98,34.98,33.98,31.98,31.98,33.98,31.98,31.98,null,null,null,null,33.98],"Bus (direct)|all|weekday|holiday":[67.98,73.48,63.98,63.98,60.98,63.48,59.48,60.98,59.73,55.98,55.98,53.98,52.98,49.23,49.98,49.98,49.98,49.98,49.98,50.48,50.98,52.98,52.98,50.98,49.98,49.98,49.98,50.98],"Bus (direct)|all|weekend|normal":[62.73,67.98,56.98,65.98,53.48,60.73,50.98,54.98,53.48,44.98,50.98,49.98,47.98,41.98,46.98,46.48,49.73,51.48,47.98,47.98,39.98,49.98,47.98,47.98,47.98,47.98,47.98,35.98],"Bus (direct)|all|weekend|holiday":[82.98,117.98,100.48,123.48,102.73,124.98,104.98,123.48,121.98,95.48,112.98,114.98,110.98,85.98,104.98,101.23,98.98,98.98,90.98,89.98,75.98,93.98,92.48,93.23,92.48,92.48,90.98,78.98],"Bus (direct)|WAS-NYC|all|normal":[49.98,56.48,43.98,53.73,41.98,50.73,40.98,44.98,44.98,38.98,42.98,42.98,41.98,36.98,42.98,42.73,45.98,46.98,45.98,45.98,34.98,46.98,45.98,47.98,46.98,46.98,46.98,34.98],"Bus (direct)|WAS-NYC|all|holiday":[65.98,64.98,67.48,61.48,67.48,60.98,65.98,60.98,58.98,61.98,55.98,55.98,55.98,53.98,50.98,50.98,49.98,49.98,49.98,50.98,51.98,52.98,52.98,52.98,50.98,50.98,50.98,52.98],"Bus (direct)|WAS-NYC|weekday|normal":[46.73,38.98,41.98,35.98,39.98,34.98,38.98,34.98,34.98,37.98,35.98,35.98,34.98,35.98,33.98,33.98,33.98,32.98,31.48,31.48,33.98,31.48,31.48,null,null,null,null,33.98],"Bus (direct)|WAS-NYC|weekday|holiday":[58.98,54.48,52.98,53.48,55.23,53.48,52.98,53.98,52.98,50.98,50.48,49.98,49.48,46.98,46.98,46.98,47.98,47.48,47.98,49.98,49.98,49.98,49.98,49.98,49.98,49.98,48.98,49.98],"Bus (direct)|WAS-NYC|weekend|normal":[60.98,60.98,52.98,59.98,49.98,54.48,48.98,50.98,47.98,42.98,45.98,44.98,44.98,39.98,44.98,44.98,48.98,50.98,47.98,47.98,37.98,49.98,47.98,47.98,46.98,46.98,46.98,35.98],"Bus (direct)|WAS-NYC|weekend|holiday":[85.98,124.98,109.48,124.98,111.98,128.98,113.98,124.98,121.98,100.48,116.48,114.98,114.98,89.48,107.98,107.98,104.98,101.98,93.98,94.98,75.98,101.98,93.98,97.98,97.48,97.48,93.98,77.48],"Bus (direct)|NYC-WAS|all|normal":[48.98,64.48,44.98,60.48,41.98,58.73,39.98,51.98,51.98,38.98,49.73,47.98,47.73,36.98,45.48,44.48,48.98,48.73,47.98,47.98,34.98,47.98,46.98,50.98,47.98,47.98,47.98,34.98],"Bus (direct)|NYC-WAS|all|holiday":[82.98,107.23,83.73,95.98,82.98,90.98,75.98,85.48,81.98,72.48,73.98,73.98,71.98,63.98,65.98,64.98,63.98,62.98,60.98,62.23,56.98,61.48,61.48,60.98,58.98,57.98,57.98,56.98],"Bus (direct)|NYC-WAS|weekday|normal":[45.98,39.98,41.98,34.98,39.98,34.98,38.98,34.98,33.98,36.98,35.98,35.98,35.98,35.98,35.98,35.98,36.98,33.98,32.98,32.98,33.98,32.98,32.98,null,null,null,null,33.98],"Bus (direct)|NYC-WAS|weekday|holiday":[82.98,104.98,77.48,87.98,68.98,76.73,68.98,74.23,71.98,61.98,65.98,65.98,62.98,53.98,58.73,58.98,57.23,56.98,52.98,53.98,52.98,53.98,53.98,53.48,50.98,50.98,49.98,52.98],"Bus (direct)|NYC-WAS|weekend|normal":[67.98,73.98,65.98,70.98,60.48,65.98,56.98,58.98,55.98,49.98,54.98,55.98,52.98,44.98,50.98,49.98,51.98,52.98,52.98,52.98,41.98,52.98,50.98,50.98,47.98,47.98,47.98,36.98],"Bus (direct)|NYC-WAS|weekend|holiday":[75.98,114.98,95.98,117.98,96.98,121.98,94.48,114.48,110.98,88.98,110.98,110.98,110.98,84.48,101.98,95.98,95.98,87.98,85.98,84.48,72.98,80.98,78.98,88.48,90.98,90.98,90.98,81.98]},"heat":{"Acela Business|late":[[270.0,270.0,270.0,270.0,216.0,216.0,216.0],[327.0,327.0,327.0,327.0,327.0,298.5,298.5],[270.0,270.0,270.0,327.0,327.0,270.0,327.0],[270.0,270.0,298.5,327.0,327.0,216.0,327.0],[216.0,139.0,173.0,270.0,270.0,139.0,216.0]],"Acela Business|mid":[[139.0,139.0,139.0,139.0,139.0,173.0,173.0],[173.0,173.0,173.0,216.0,327.0,270.0,270.0],[139.0,139.0,173.0,216.0,327.0,173.0,327.0],[139.0,139.0,173.0,270.0,270.0,156.0,270.0],[111.0,114.0,139.0,173.0,173.0,139.0,139.0]],"Acela Business|early":[[139.0,139.0,137.0,139.0,139.0,216.0,173.0],[139.0,139.0,139.0,156.0,216.0,173.0,186.0],[139.0,139.0,139.0,139.0,221.5,139.0,270.0],[139.0,139.0,139.0,173.0,173.0,139.0,175.25],[139.0,114.0,139.0,139.0,139.0,78.0,139.0]],"NER Coach|late":[[116.0,116.0,116.0,116.0,155.0,240.0,155.0],[155.0,116.0,116.0,155.0,197.0,155.0,218.5],[155.0,99.0,116.0,155.0,240.0,155.0,240.0],[155.0,116.0,116.0,197.0,197.0,155.0,240.0],[82.0,82.0,82.0,116.0,155.0,116.0,155.0]],"NER Coach|mid":[[99.0,82.0,45.0,82.0,116.0,197.0,155.0],[116.0,82.0,82.0,116.0,155.0,155.0,197.0],[116.0,82.0,82.0,116.0,197.0,155.0,197.0],[116.0,82.0,116.0,155.0,155.0,116.0,197.0],[45.0,45.0,45.0,99.0,116.0,116.0,116.0]],"NER Coach|early":[[82.0,45.0,25.0,25.0,45.0,155.0,116.0],[82.0,60.75,64.0,82.0,116.0,116.0,155.0],[116.0,58.0,58.0,82.0,155.0,116.0,155.0],[82.0,58.0,82.0,116.0,116.0,116.0,155.0],[25.0,20.0,25.0,64.0,82.0,82.0,82.0]],"Air (nonstop)|late":[[213.0,213.0,213.0,213.0,213.0,213.0,213.0],[218.0,213.0,213.0,213.0,218.0,210.5,213.0],[213.0,208.0,213.0,213.0,218.0,213.0,266.0],[213.75,218.0,237.0,309.0,255.0,213.0,269.0],[208.0,213.0,213.0,265.0,213.0,208.0,230.5]],"Air (nonstop)|mid":[[174.0,179.0,184.0,164.75,169.0,169.0,160.0],[198.5,184.0,184.0,174.0,180.75,169.0,165.0],[189.0,179.0,184.0,198.0,208.0,184.0,218.0],[184.0,184.0,208.0,231.5,214.0,169.0,208.0],[169.0,184.0,184.0,208.0,169.0,178.0,197.0]],"Air (nonstop)|early":[[129.0,129.0,149.0,134.0,139.0,134.0,129.0],[139.0,139.0,149.0,139.0,149.0,139.0,134.0],[139.0,139.0,149.0,149.0,169.25,139.0,169.0],[134.0,139.0,159.0,189.0,169.0,134.0,146.5],[134.0,139.0,149.0,154.0,139.0,139.0,148.0]],"Bus (direct)|late":[[57.48,42.73,42.98,45.48,57.98,70.48,63.98],[42.98,38.98,38.98,38.98,49.98,52.98,55.98],[40.48,38.48,37.48,37.98,43.48,40.98,69.98],[41.98,37.98,36.48,39.98,47.98,41.98,67.98],[44.98,39.98,40.73,44.98,47.98,49.98,67.98]],"Bus (direct)|mid":[[42.23,38.98,38.98,39.98,44.98,59.48,50.98],[34.98,34.48,34.98,32.48,36.98,42.98,41.98],[31.48,33.98,32.98,30.73,34.98,34.98,50.98],[35.98,33.98,32.98,33.98,37.73,37.48,50.73],[40.23,37.98,37.98,38.98,40.98,45.48,52.98]],"Bus (direct)|early":[[37.98,34.98,35.98,36.98,38.23,49.98,47.98],[34.98,32.98,32.98,31.98,36.98,36.98,45.98],[33.23,32.73,31.98,29.98,33.85,31.98,47.98],[33.98,32.98,31.48,31.98,33.98,31.98,46.98],[37.48,34.98,36.98,35.98,36.98,42.98,50.98]]},"window_medians":{"Acela Business":{"late":298.5,"mid":173.0,"early":139.0},"NER Coach":{"late":155.0,"mid":116.0,"early":82.0},"Air (nonstop)":{"late":214.0,"mid":189.0,"early":149.0},"Bus (direct)":{"late":44.98,"mid":38.98,"early":36.98}},"dow":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],"bands":["before 7am","7-10am","10am-4pm","4-7pm","after 7pm"],"inv_windows":{"all":{"1-3":{"true":5.2,"near":8.2,"biz":37.4,"n":1505},"15-21":{"true":11.3,"near":19.3,"biz":78.5,"n":5284},"22-28":{"true":7.3,"near":12.3,"biz":79.2,"n":4454},"4-7":{"true":7.1,"near":11.2,"biz":44.7,"n":2294},"8-14":{"true":7.8,"near":15.3,"biz":63.7,"n":4611},"all":{"true":8.4,"near":14.6,"biz":67.2,"n":18148}},"WAS-NYC":{"1-3":{"true":4.3,"near":6.8,"biz":37.3,"n":765},"15-21":{"true":10.3,"near":19.7,"biz":77.1,"n":2706},"22-28":{"true":7.6,"near":14.5,"biz":78.9,"n":2304},"4-7":{"true":6.1,"near":10.4,"biz":43.0,"n":1208},"8-14":{"true":6.0,"near":14.0,"biz":59.3,"n":2399},"all":{"true":7.5,"near":14.7,"biz":65.3,"n":9382}},"NYC-WAS":{"1-3":{"true":6.1,"near":9.7,"biz":37.6,"n":740},"15-21":{"true":12.4,"near":18.9,"biz":80.0,"n":2578},"22-28":{"true":7.0,"near":10.0,"biz":79.4,"n":2150},"4-7":{"true":8.2,"near":12.1,"biz":46.7,"n":1086},"8-14":{"true":9.7,"near":16.7,"biz":68.4,"n":2212},"all":{"true":9.3,"near":14.5,"biz":69.2,"n":8766}}},"trains":[{"train":"2228","direction":"WAS-NYC","departs":"21:05","days":"Sun","ner":"128","ner_departs":"21:21","n":53,"true":34.0,"near":58.5,"acela":111.0,"ner_coach":82.0,"worst_day":"Sun","worst_day_pct":34.0},{"train":"2117","direction":"NYC-WAS","departs":"13:25","days":"Mon to Fri","ner":"93","ner_departs":"14:02","n":331,"true":33.2,"near":41.4,"acela":139.0,"ner_coach":116.0,"worst_day":"Mon","worst_day_pct":51.0},{"train":"2224","direction":"WAS-NYC","departs":"19:00","days":"Sat, Sun","ner":"158","ner_departs":"18:10","n":108,"true":32.4,"near":42.6,"acela":139.0,"ner_coach":116.0,"worst_day":"Sat","worst_day_pct":49.0},{"train":"2201","direction":"NYC-WAS","departs":"06:50","days":"Sat, Sun","ner":"101","ner_departs":"07:49","n":57,"true":29.8,"near":52.6,"acela":173.0,"ner_coach":155.0,"worst_day":"Sun","worst_day_pct":47.0},{"train":"2222","direction":"WAS-NYC","departs":"17:00","days":"Sat, Sun","ner":"142","ner_departs":"17:25","n":108,"true":27.8,"near":50.9,"acela":139.0,"ner_coach":116.0,"worst_day":"Sun","worst_day_pct":36.0},{"train":"2226","direction":"WAS-NYC","departs":"20:02","days":"Sun","ner":"100","ner_departs":"19:27","n":53,"true":26.4,"near":30.2,"acela":139.0,"ner_coach":116.0,"worst_day":"Sun","worst_day_pct":26.0},{"train":"2220","direction":"WAS-NYC","departs":"15:55","days":"Sat, Sun","ner":"126","ner_departs":"15:58","n":126,"true":24.6,"near":42.1,"acela":173.0,"ner_coach":155.0,"worst_day":"Sun","worst_day_pct":30.0},{"train":"2213","direction":"NYC-WAS","departs":"10:03","days":"Sat, Sun","ner":"127","ner_departs":"10:08","n":110,"true":23.6,"near":24.5,"acela":270.0,"ner_coach":197.0,"worst_day":"Sat","worst_day_pct":39.0},{"train":"2131","direction":"NYC-WAS","departs":"20:00","days":"Mon to Fri","ner":"175","ner_departs":"19:52","n":331,"true":23.3,"near":35.6,"acela":139.0,"ner_coach":116.0,"worst_day":"Mon","worst_day_pct":29.0},{"train":"2215","direction":"NYC-WAS","departs":"12:20","days":"Sat, Sun","ner":"147","ner_departs":"12:50","n":110,"true":22.7,"near":27.3,"acela":216.0,"ner_coach":155.0,"worst_day":"Sat","worst_day_pct":36.0},{"train":"2119","direction":"NYC-WAS","departs":"13:55","days":"Mon to Fri","ner":"93","ner_departs":"14:02","n":331,"true":22.4,"near":31.4,"acela":139.0,"ner_coach":116.0,"worst_day":"Mon","worst_day_pct":39.0},{"train":"2219","direction":"NYC-WAS","departs":"13:55","days":"Sat, Sun","ner":"161","ner_departs":"14:05","n":110,"true":20.9,"near":26.4,"acela":216.0,"ner_coach":155.0,"worst_day":"Sat","worst_day_pct":30.0},{"train":"2211","direction":"NYC-WAS","departs":"09:00","days":"Sat, Sun","ner":"155","ner_departs":"09:05","n":110,"true":20.0,"near":27.3,"acela":205.25,"ner_coach":155.0,"worst_day":"Sun","worst_day_pct":28.0},{"train":"2218","direction":"WAS-NYC","departs":"15:55","days":"Sat, Sun","ner":"156","ner_departs":"15:45","n":126,"true":19.8,"near":31.7,"acela":173.0,"ner_coach":155.0,"worst_day":"Sun","worst_day_pct":22.0},{"train":"2207","direction":"NYC-WAS","departs":"07:09","days":"Sat","ner":"101","ner_departs":"07:49","n":56,"true":17.9,"near":21.4,"acela":139.0,"ner_coach":99.0,"worst_day":"Sat","worst_day_pct":18.0},{"train":"2209","direction":"NYC-WAS","departs":"08:00","days":"Sun","ner":"153","ner_departs":"08:05","n":54,"true":16.7,"near":33.3,"acela":216.0,"ner_coach":155.0,"worst_day":"Sun","worst_day_pct":17.0},{"train":"2159","direction":"NYC-WAS","departs":"13:02","days":"Mon to Fri","ner":"171","ner_departs":"12:40","n":331,"true":14.8,"near":21.5,"acela":139.0,"ner_coach":116.0,"worst_day":"Mon","worst_day_pct":42.0},{"train":"2150","direction":"WAS-NYC","departs":"04:50","days":"Mon to Fri","ner":"170","ner_departs":"05:05","n":465,"true":14.0,"near":18.9,"acela":139.0,"ner_coach":116.0,"worst_day":"Tue","worst_day_pct":24.0},{"train":"2109","direction":"NYC-WAS","departs":"08:20","days":"Mon to Fri","ner":"141","ner_departs":"08:23","n":331,"true":13.9,"near":17.5,"acela":139.0,"ner_coach":82.0,"worst_day":"Mon","worst_day_pct":25.0},{"train":"2163","direction":"NYC-WAS","departs":"14:37","days":"Mon to Fri","ner":"85","ner_departs":"15:05","n":331,"true":13.6,"near":16.6,"acela":173.0,"ner_coach":116.0,"worst_day":"Mon","worst_day_pct":25.0},{"train":"2227","direction":"NYC-WAS","departs":"18:10","days":"Sun","ner":"135","ner_departs":"18:05","n":45,"true":13.3,"near":13.3,"acela":327.0,"ner_coach":240.0,"worst_day":"Sun","worst_day_pct":13.0},{"train":"2128","direction":"WAS-NYC","departs":"20:02","days":"Mon to Fri","ner":"192","ner_departs":"19:12","n":334,"true":13.2,"near":22.5,"acela":111.0,"ner_coach":64.0,"worst_day":"Fri","worst_day_pct":37.0},{"train":"2259","direction":"NYC-WAS","departs":"13:22","days":"Sat, Sun","ner":"99","ner_departs":"13:17","n":110,"true":12.7,"near":21.8,"acela":270.0,"ner_coach":186.5,"worst_day":"Sat","worst_day_pct":18.0},{"train":"2265","direction":"NYC-WAS","departs":"15:20","days":"Sat, Sun","ner":"87","ner_departs":"15:04","n":110,"true":12.7,"near":24.5,"acela":216.0,"ner_coach":155.0,"worst_day":"Sat","worst_day_pct":16.0},{"train":"2271","direction":"NYC-WAS","departs":"19:57","days":"Sat, Sun","ner":"165","ner_departs":"20:01","n":110,"true":11.8,"near":19.1,"acela":216.0,"ner_coach":197.0,"worst_day":"Sat","worst_day_pct":16.0}],"d2d_products":[{"product":"Acela Business","mode":"rail","ride":180.0,"last":215.0,"rec":255.0,"parts_rec":[20,30,180.0,10,15],"parts_last":[10,15,180.0,5,5],"n":18468},{"product":"NER Coach","mode":"rail","ride":210.0,"last":245.0,"rec":285.0,"parts_rec":[20,30,210.0,10,15],"parts_last":[10,15,210.0,5,5],"n":23373},{"product":"Air DCA-LGA","mode":"air","ride":89.0,"last":209.0,"rec":294.0,"parts_rec":[30,90,89.0,25,60],"parts_last":[20,45,89.0,15,40],"n":9878},{"product":"Air DCA-EWR","mode":"air","ride":96.0,"last":216.0,"rec":301.0,"parts_rec":[30,90,96.0,25,60],"parts_last":[20,45,96.0,15,40],"n":6385},{"product":"Air IAD-EWR","mode":"air","ride":85.0,"last":240.0,"rec":325.0,"parts_rec":[65,90,85.0,25,60],"parts_last":[55,45,85.0,15,40],"n":3866},{"product":"Air DCA-JFK","mode":"air","ride":94.0,"last":234.0,"rec":329.0,"parts_rec":[30,90,94.0,25,90],"parts_last":[20,45,94.0,15,60],"n":4432},{"product":"Air IAD-LGA","mode":"air","ride":89.0,"last":244.0,"rec":329.0,"parts_rec":[65,90,89.0,25,60],"parts_last":[55,45,89.0,15,40],"n":2847},{"product":"Air IAD-JFK","mode":"air","ride":89.0,"last":264.0,"rec":359.0,"parts_rec":[65,90,89.0,25,90],"parts_last":[55,45,89.0,15,60],"n":1452}],"d2d_wins":{"Acela Business|rec|personal":{"1-3":18.0,"15-21":60.0,"22-28":72.0,"4-7":33.0,"8-14":52.0,"all":46.0},"Acela Business|rec|business":{"1-3":23.0,"15-21":72.0,"22-28":81.0,"4-7":41.0,"8-14":61.0,"all":54.0},"Acela Business|last|personal":{"1-3":10.0,"15-21":33.0,"22-28":52.0,"4-7":26.0,"8-14":38.0,"all":31.0},"Acela Business|last|business":{"1-3":10.0,"15-21":34.0,"22-28":51.0,"4-7":26.0,"8-14":39.0,"all":32.0},"NER Coach|rec|personal":{"1-3":81.0,"15-21":71.0,"22-28":80.0,"4-7":84.0,"8-14":80.0,"all":80.0},"NER Coach|rec|business":{"1-3":81.0,"15-21":75.0,"22-28":81.0,"4-7":85.0,"8-14":82.0,"all":81.0},"NER Coach|last|personal":{"1-3":67.0,"15-21":56.0,"22-28":66.0,"4-7":73.0,"8-14":65.0,"all":66.0},"NER Coach|last|business":{"1-3":61.0,"15-21":50.0,"22-28":60.0,"4-7":66.0,"8-14":59.0,"all":60.0}},"d2d_cost":{"Acela Business":{"1-3":332.4,"4-7":275.4,"8-14":178.4,"15-21":144.4,"22-28":144.4},"NER Coach":{"1-3":160.4,"4-7":160.4,"8-14":121.4,"15-21":121.4,"22-28":87.4},"Air (all pairs)":{"1-3":233.25,"4-7":228.25,"8-14":204.4,"15-21":157.9,"22-28":155.9}},"car":{"miles_round_trip":493,"mpg":28,"wear_per_mile":0.0976,"tolls_manhattan":86.17,"cbd_net":6.0,"park_manhattan":52.0,"park_outer":10.0,"gas_latest":3.805,"gas_week":"2026-11-16","gas_min":3.805,"gas_max":4.478,"share":{"1":0,"2":0,"3":15,"4":25,"5":37,"6":47},"subway_round_trip":6.0},"matched_pairs":13607};
 const PRODUCTS = ["Acela Business", "NER Coach", "Air (nonstop)", "Bus (direct)"];
+const DETAIL_CURVES = {"Air - AA|WAS-NYC|all|holiday":[199.0,199.0,199.0,199.0,199.0,199.0,179.0,179.0,165.0,179.0,177.0,165.0,165.0,179.0,178.0,164.0,153.0,144.0,144.0,151.0,151.0,151.0,178.0,178.0,154.0,149.0,148.25,179.0],"Air - AA|WAS-NYC|weekday|holiday":[199.0,199.0,199.0,199.0,199.0,199.0,149.0,172.0,165.0,165.0,171.0,163.75,162.5,179.0,171.0,157.5,152.0,142.5,136.5,149.5,148.0,151.0,162.0,162.0,151.5,147.5,147.5,146.0],"Air - AA|WAS-NYC|weekend|holiday":[206.0,213.0,226.5,213.0,228.0,243.0,296.0,243.0,243.0,241.5,239.0,229.0,285.0,291.5,289.0,289.0,299.0,289.0,289.0,289.0,283.5,278.0,278.0,254.0,254.0,254.0,249.0,259.0],"Air - DL|WAS-NYC|all|holiday":[210.0,199.0,199.0,199.0,199.0,199.0,161.5,189.0,189.0,189.0,189.0,189.0,189.0,179.0,144.0,144.0,144.0,144.0,149.0,151.0,199.0,199.0,146.0,146.0,146.0,146.0,146.0,146.0],"Air - DL|WAS-NYC|weekday|holiday":[199.0,199.0,199.0,199.0,199.0,199.0,134.0,161.5,189.0,189.0,189.0,183.0,183.0,144.0,141.5,141.5,141.5,141.5,144.0,145.0,189.0,175.0,146.0,146.0,146.0,146.0,146.0,146.0],"Air - DL|WAS-NYC|weekend|holiday":[313.75,293.0,316.5,293.0,318.0,293.0,309.0,279.0,289.0,329.0,289.0,324.0,379.0,426.5,419.0,424.0,424.0,419.0,434.0,434.0,449.0,459.0,459.0,504.0,504.0,499.0,499.0,489.0],"Air - UA|WAS-NYC|all|holiday":[199.0,199.0,199.0,199.0,199.0,199.0,134.0,134.0,165.0,165.0,165.0,165.0,166.0,139.0,139.0,139.0,139.0,146.5,151.0,151.0,151.0,149.0,149.0,149.0,154.0,164.0,157.5,165.5],"Air - UA|WAS-NYC|weekday|holiday":[199.0,199.0,199.0,199.0,199.0,199.0,134.0,134.0,149.5,134.0,165.0,165.0,165.5,131.0,132.5,132.5,132.5,136.25,145.0,151.0,151.0,147.5,147.5,147.5,150.0,155.0,146.0,146.0],"Air - UA|WAS-NYC|weekend|holiday":[257.75,249.0,231.5,213.0,221.5,213.0,201.0,195.5,228.0,189.75,190.0,233.0,190.0,204.0,204.0,196.0,201.0,223.0,229.0,229.0,180.0,208.0,205.0,213.0,208.0,208.0,208.0,186.75],"Air - AA|WAS-NYC|all|normal":[213.0,206.0,210.5,213.0,213.0,226.0,207.25,174.5,174.5,203.5,172.0,186.5,186.5,159.0,153.5,156.5,159.5,155.25,154.0,141.5,139.0,124.0,149.0,149.0,null,null,null,133.5],"Air - AA|WAS-NYC|weekday|normal":[208.0,199.0,208.0,213.0,210.5,239.0,208.0,184.0,184.0,208.0,184.0,213.0,213.0,159.0,159.0,159.0,159.0,159.0,159.0,159.0,149.0,null,null,null,null,null,null,129.0],"Air - AA|WAS-NYC|weekend|normal":[218.5,213.0,221.5,213.0,225.25,213.0,189.0,165.0,165.0,199.0,160.0,160.0,160.0,159.0,148.0,154.0,160.0,151.5,149.0,124.0,129.0,124.0,149.0,149.0,null,null,null,138.0],"Air - DL|WAS-NYC|all|normal":[213.0,219.5,210.5,228.5,213.0,226.0,208.0,191.5,204.0,208.0,201.5,221.0,223.5,159.0,176.5,176.5,179.0,162.75,161.5,184.0,139.0,199.0,124.0,134.0,null,null,null,124.0],"Air - DL|WAS-NYC|weekday|normal":[213.0,226.0,208.0,244.0,213.0,213.0,208.0,184.0,184.0,208.0,184.0,213.0,213.0,159.0,164.0,159.0,159.0,159.0,159.0,169.0,124.0,null,null,null,null,null,null,124.0],"Air - DL|WAS-NYC|weekend|normal":[210.5,213.0,213.0,213.0,226.0,239.0,189.0,199.0,224.0,213.0,219.0,229.0,234.0,159.0,189.0,194.0,199.0,166.5,164.0,199.0,149.0,199.0,124.0,134.0,null,null,null,149.0],"Air - UA|WAS-NYC|all|normal":[208.0,213.0,208.0,213.0,208.0,213.0,184.0,172.0,174.5,185.0,178.0,195.0,189.5,156.5,144.0,144.0,144.0,144.0,141.5,130.5,115.5,124.0,124.0,124.0,null,null,null,119.0],"Air - UA|WAS-NYC|weekday|normal":[208.0,213.0,208.0,213.0,208.0,213.0,187.0,184.0,184.0,184.0,184.0,213.0,213.0,154.0,159.0,159.0,159.0,159.0,159.0,137.0,114.0,null,null,null,null,null,null,114.0],"Air - UA|WAS-NYC|weekend|normal":[213.0,213.0,213.0,213.0,208.5,213.0,184.0,160.0,165.0,189.0,172.0,177.0,166.0,159.0,129.0,129.0,129.0,129.0,124.0,124.0,117.0,124.0,124.0,124.0,null,null,null,124.0],"Amtrak - Acela Business|WAS-NYC|all|normal":[327.0,327.0,327.0,312.75,270.0,270.0,216.0,216.0,194.5,173.0,173.0,173.0,173.0,173.0,173.0,173.0,173.0,173.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0],"Amtrak - Acela Business|WAS-NYC|weekday|normal":[327.0,327.0,327.0,327.0,298.5,216.0,216.0,216.0,194.5,173.0,156.0,139.0,173.0,173.0,173.0,173.0,173.0,173.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,137.0,139.0,139.0],"Amtrak - Acela Business|WAS-NYC|weekend|normal":[327.0,298.5,298.5,270.0,270.0,270.0,216.0,205.25,196.75,186.0,232.25,251.5,216.0,204.5,216.0,204.5,173.0,173.0,164.5,156.0,156.0,177.5,156.0,139.0,173.0,173.0,173.0,173.0],"Amtrak - Acela First|WAS-NYC|all|normal":[533.0,533.0,533.0,533.0,460.75,458.0,458.0,398.5,394.0,366.5,352.75,339.0,339.0,339.0,339.0,339.0,339.0,339.0,291.0,291.0,291.0,339.0,291.0,291.0,291.0,291.0,291.0,291.0],"Amtrak - Acela First|WAS-NYC|weekday|normal":[533.0,533.0,533.0,533.0,495.5,426.0,426.0,426.0,394.0,339.0,339.0,291.0,339.0,339.0,339.0,339.0,339.0,339.0,291.0,291.0,291.0,339.0,291.0,291.0,291.0,291.0,291.0,291.0],"Amtrak - Acela First|WAS-NYC|weekend|normal":[533.0,495.5,495.5,458.0,460.75,458.0,458.0,396.25,368.25,403.0,416.25,435.0,426.0,394.0,394.0,394.0,339.0,339.0,327.0,315.0,315.0,342.5,315.0,339.0,339.0,339.0,339.0,339.0],"Amtrak - Northeast Regional Business|WAS-NYC|all|normal":[349.0,298.0,298.0,229.5,220.0,220.0,220.0,202.0,202.0,202.0,193.0,184.0,184.0,184.0,184.0,184.0,220.0,184.0,184.0,184.0,184.0,184.0,184.0,184.0,184.0,184.0,184.0,184.0],"Amtrak - Northeast Regional Business|WAS-NYC|weekday|normal":[349.0,298.0,298.0,220.0,220.0,211.0,202.0,184.0,184.0,184.0,184.0,184.0,184.0,184.0,184.0,184.0,184.0,184.0,184.0,184.0,184.0,184.0,184.0,184.0,184.0,155.0,155.0,155.0],"Amtrak - Northeast Regional Business|WAS-NYC|weekend|normal":[258.0,258.0,258.0,258.0,258.0,258.0,258.0,239.0,239.0,220.0,239.0,220.0,220.0,220.0,220.0,220.0,220.0,220.0,220.0,220.0,220.0,220.0,202.0,220.0,220.0,202.0,220.0,220.0],"Amtrak - Northeast Regional Coach|WAS-NYC|all|normal":[155.0,155.0,155.0,155.0,135.5,135.5,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,116.0,99.0,116.0,116.0,116.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0,82.0],"Amtrak - Northeast Regional Coach|WAS-NYC|weekday|normal":[155.0,155.0,155.0,155.0,116.0,116.0,116.0,116.0,116.0,116.0,99.0,82.0,82.0,82.0,82.0,99.0,90.5,82.0,82.0,82.0,82.0,73.0,82.0,82.0,82.0,82.0,82.0,64.0],"Amtrak - Northeast Regional Coach|WAS-NYC|weekend|normal":[197.0,197.0,155.0,197.0,197.0,176.0,197.0,176.0,176.0,155.0,176.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,135.5,155.0,116.0,116.0,116.0,116.0],"Bus - Greyhound|WAS-NYC|all|normal":[46.11,36.99,40.99,33.99,38.99,42.73,36.99,41.23,40.74,35.99,37.49,36.49,36.24,32.99,35.61,35.61,35.49,36.49,35.49,35.49,31.73,36.74,35.74,43.99,43.99,43.99,43.99,32.49],"Bus - Greyhound|WAS-NYC|weekday|normal":[43.99,36.99,37.73,33.99,34.99,30.99,35.23,30.99,30.99,33.99,31.99,31.98,31.49,32.23,29.99,29.99,29.99,28.99,26.99,26.99,30.49,27.49,27.49,null,null,null,null,32.24],"Bus - Greyhound|WAS-NYC|weekend|normal":[60.99,null,49.48,null,47.61,54.47,43.99,51.47,50.48,41.99,42.99,40.99,40.99,36.23,41.23,41.23,40.99,43.99,43.99,43.99,32.99,45.99,43.99,43.99,43.99,43.99,43.99,33.48],"Bus - Flix|WAS-NYC|all|normal":[42.49,33.99,37.99,27.99,35.99,38.24,33.99,35.74,34.74,33.23,35.24,34.99,34.99,29.99,33.24,33.24,33.61,34.74,33.99,32.99,27.99,33.49,33.23,40.99,40.99,40.99,41.48,29.99],"Bus - Flix|WAS-NYC|weekday|normal":[40.99,33.99,32.73,27.99,30.74,26.49,30.49,26.49,26.49,30.98,28.99,28.99,28.99,29.48,27.49,27.49,27.74,26.49,24.99,24.99,26.49,24.99,24.99,null,null,null,null,29.73],"Bus - Flix|WAS-NYC|weekend|normal":[51.99,null,47.99,null,44.99,49.99,42.99,44.99,42.99,37.49,41.49,40.99,40.99,33.99,38.99,38.99,39.48,42.99,42.99,40.99,31.48,41.99,41.48,40.99,40.99,40.99,41.48,31.98],"Amtrak - Acela Business|WAS-NYC|all|holiday":[243.0,270.0,270.0,270.0,243.0,270.0,270.0,270.0,270.0,216.0,216.0,243.0,270.0,270.0,270.0,270.0,270.0,216.0,216.0,173.0,173.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0],"Amtrak - Acela Business|WAS-NYC|weekday|holiday":[216.0,216.0,216.0,243.0,177.5,270.0,139.0,204.5,221.5,177.5,216.0,177.5,216.0,216.0,216.0,216.0,216.0,173.0,216.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0,139.0],"Amtrak - Acela Business|WAS-NYC|weekend|holiday":[412.5,368.0,368.0,368.0,327.0,327.0,327.0,327.0,409.0,498.0,409.0,368.0,368.0,453.5,453.5,409.0,453.5,453.5,453.5,453.5,412.5,412.5,390.25,368.0,368.0,298.5,271.5,243.0],"Amtrak - Acela First|WAS-NYC|all|holiday":[426.0,458.0,458.0,458.0,426.0,458.0,458.0,458.0,458.0,394.0,394.0,426.0,458.0,458.0,458.0,458.0,458.0,394.0,394.0,339.0,339.0,291.0,291.0,291.0,291.0,291.0,291.0,291.0],"Amtrak - Acela First|WAS-NYC|weekday|holiday":[394.0,394.0,394.0,426.0,394.0,458.0,339.0,374.5,398.5,342.5,394.0,342.5,394.0,394.0,394.0,394.0,394.0,366.5,394.0,291.0,291.0,291.0,291.0,291.0,291.0,291.0,291.0,291.0],"Amtrak - Acela First|WAS-NYC|weekend|holiday":[620.0,577.0,621.0,577.0,533.0,533.0,533.0,533.0,621.0,707.0,621.0,577.0,577.0,664.0,664.0,664.0,664.0,664.0,664.0,664.0,620.0,664.0,620.5,577.0,577.0,495.5,495.5,426.0],"Amtrak - Northeast Regional Business|WAS-NYC|all|holiday":[278.0,258.0,258.0,258.0,248.5,258.0,220.0,258.0,258.0,220.0,229.5,239.0,220.0,220.0,220.0,220.0,220.0,220.0,220.0,220.0,220.0,220.0,220.0,220.0,220.0,202.0,202.0,202.0],"Amtrak - Northeast Regional Business|WAS-NYC|weekday|holiday":[258.0,239.0,258.0,258.0,229.5,220.0,220.0,239.0,239.0,220.0,220.0,211.0,220.0,220.0,220.0,184.0,220.0,220.0,184.0,184.0,184.0,184.0,184.0,184.0,202.0,184.0,184.0,184.0],"Amtrak - Northeast Regional Business|WAS-NYC|weekend|holiday":[349.0,349.0,323.5,349.0,349.0,349.0,349.0,349.0,349.0,349.0,298.0,323.5,323.5,323.5,298.0,298.0,288.0,323.5,323.5,303.5,303.5,303.5,323.5,323.5,323.5,323.5,303.5,303.5],"Amtrak - Northeast Regional Coach|WAS-NYC|all|holiday":[218.5,197.0,197.0,197.0,186.5,197.0,155.0,155.0,197.0,155.0,165.5,176.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,155.0,135.5,135.5,135.5],"Amtrak - Northeast Regional Coach|WAS-NYC|weekday|holiday":[176.0,155.0,197.0,197.0,165.5,155.0,116.0,155.0,176.0,135.5,155.0,135.5,155.0,155.0,155.0,116.0,155.0,155.0,116.0,116.0,116.0,116.0,116.0,116.0,135.5,99.0,116.0,99.0],"Amtrak - Northeast Regional Coach|WAS-NYC|weekend|holiday":[294.0,267.0,267.0,294.0,294.0,294.0,294.0,294.0,294.0,294.0,240.0,267.0,218.5,218.5,218.5,240.0,218.5,267.0,245.5,245.5,245.5,245.5,267.0,267.0,267.0,245.5,245.5,245.5],"Bus - Greyhound|WAS-NYC|weekend|holiday":[103.36,123.48,108.74,128.99,110.49,132.99,109.49,131.24,null,122.48,null,114.23,113.73,90.98,106.99,106.98,100.48,99.23,89.99,89.99,78.61,89.99,89.99,88.49,88.49,86.99,84.49,74.99],"Bus - Flix|WAS-NYC|weekend|holiday":[99.24,120.99,99.99,120.99,99.99,124.99,100.86,120.99,null,117.99,null,110.98,106.99,86.49,100.99,98.98,97.99,94.99,97.99,94.99,73.48,92.48,89.99,89.99,87.23,86.99,86.99,69.98],"Bus - Greyhound|WAS-NYC|all|holiday":[67.23,54.48,67.48,62.49,54.99,68.23,50.48,58.98,46.97,45.99,44.98,50.98,43.98,43.99,42.99,42.99,42.99,42.98,42.99,46.99,46.99,45.99,45.99,45.99,46.99,46.99,46.99,46.99],"Bus - Greyhound|WAS-NYC|weekday|holiday":[63.99,53.48,49.99,54.99,50.23,60.86,45.98,51.98,46.97,45.48,44.98,42.98,43.48,42.99,41.99,42.49,42.49,42.48,42.49,44.99,45.99,45.99,45.99,45.99,46.49,46.49,44.99,45.99],"Bus - Flix|WAS-NYC|all|holiday":[56.99,46.99,52.99,53.99,50.49,63.99,45.99,52.99,42.99,43.99,41.99,48.86,42.48,42.99,42.99,42.99,41.99,41.99,41.99,41.99,42.99,45.99,45.99,45.99,45.99,45.99,42.99,43.99],"Bus - Flix|WAS-NYC|weekday|holiday":[54.49,44.99,45.99,45.99,43.99,53.99,42.99,41.99,42.99,43.99,41.99,42.73,41.73,42.99,40.49,40.49,39.99,39.99,40.49,41.99,41.99,43.49,43.99,43.99,43.49,43.49,41.99,42.99]};
+const DETAIL_PRODUCTS = [
+  "Air - AA", "Air - DL", "Air - UA",
+  "Amtrak - Acela Business", "Amtrak - Acela First",
+  "Amtrak - Northeast Regional Business", "Amtrak - Northeast Regional Coach",
+  "Bus - Greyhound", "Bus - Flix"
+];
+const DETAIL_COLORS = {
+  "Air - AA": "#c94b50", "Air - DL": "#e27679", "Air - UA": "#96363f",
+  "Amtrak - Acela Business": "#2477c8", "Amtrak - Acela First": "#5b96d1",
+  "Amtrak - Northeast Regional Business": "#397eb8", "Amtrak - Northeast Regional Coach": "#8ab7df",
+  "Bus - Greyhound": "#299b68", "Bus - Flix": "#65c28b"
+};
+
 const COLOR_VAR = {"Acela Business": "--acela", "NER Coach": "--ner", "Air (nonstop)": "--air", "Bus (direct)": "--bus"};
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const money = v => v == null ? "–" : "$" + Math.round(v).toLocaleString();
 const hm = m => `${Math.floor(m / 60)}h${String(Math.round(m % 60)).padStart(2, "0")}`;
-const state = { cDir: "WAS-NYC", cDay: "all", cPeriod: "normal", hProd: "NER Coach", hWin: "early", iDir: "all",
+const state = { cDir: "WAS-NYC", cDay: "all", cPeriod: "normal", cVisible: new Set(DETAIL_PRODUCTS), hProd: "NER Coach", hWin: "early", iDir: "all",
                 dScen: "rec", dWho: "business", kDest: "Manhattan", kPeople: "2", kNights: "2", kWin: "early" };
 const OPTIONS = {
-  cDir: [["WAS-NYC", "DC to NYC"], ["NYC-WAS", "NYC to DC"]],
+  cDir: [["WAS-NYC", "DC to NYC"]],
   cDay: [["all", "Any day"], ["weekday", "Weekday"], ["weekend", "Weekend"]],
   cPeriod: [["normal", "Normal weeks"], ["holiday", "Major holiday week"]],
   hProd: PRODUCTS.map(p => [p, p.replace(" (nonstop)", "").replace(" (direct)", "")]),
@@ -324,31 +522,65 @@ function renderOverview() {
   const acela = p("Acela Business"), ner = p("NER Coach"), shuttle = p("Air DCA-LGA");
   const aw = D.d2d_wins["Acela Business|rec|business"], nw = D.d2d_wins["NER Coach|rec|business"], inv = D.inv_windows.all.all;
   const f = [
-    ["Door to door", "The train is faster than flying", `Downtown DC to Midtown, arriving when Amtrak and the airlines advise: Acela ${hm(acela.rec)} and NER ${hm(ner.rec)}, against ${hm(shuttle.rec)} for the fastest flight (DCA to LGA). Arriving at the last minute, it's close to a tie (${hm(acela.last)} vs ${hm(shuttle.last)}).`, "door-to-door"],
-    ["Booking window", "Acela wins early, loses late", `Against the nearest flight, Acela comes out ahead on ${aw["22-28"]}% of train-days booked 22 to 28 days out but ${aw["1-3"]}% inside 3 days, when its fare climbs past air's. NER Coach comes out ahead on ${nw.all}%.`, "door-to-door"],
-    ["Air pricing", "Air holds a flat walk-up price", `Air steps up about 10 days out, then sits near ${money(w["Air (nonstop)"].late)}. Rail keeps climbing into the last week.`, "booking-curves"],
-    ["Acela vs NER", "Acela and NER cross over", `Acela Business is at or below the nearest NER Coach on ${inv.true}% of train-days and within $20 on ${inv.near}%, mostly 2 to 4 weeks out on weekend, early-morning and evening trains.`, "acela-ner"],
-    ["Off-peak", "NER's off-peak is midweek", "Booked early, NER Coach is cheapest Tuesday to Thursday and on late evenings, and most expensive on Fridays and Sundays.", "when-to-travel"],
-    ["Car", "Parking and tolls make driving expensive", "Fuel is about a quarter of a Manhattan car trip. Solo travelers save with rail; groups of four drive unless the fare drops a long way.", "car"],
+    ["⌖", "Door to door", "The train is faster than flying", `Downtown DC to Midtown, arriving when Amtrak and the airlines advise: Acela ${hm(acela.rec)} and NER ${hm(ner.rec)}, against ${hm(shuttle.rec)} for the fastest flight (DCA to LGA). Arriving at the last minute, it's close to a tie (${hm(acela.last)} vs ${hm(shuttle.last)}).`, "door-to-door"],
+    ["◷", "Booking window", "Acela wins early, loses late", `Against the nearest flight, Acela comes out ahead on ${aw["22-28"]}% of train-days booked 22 to 28 days out but ${aw["1-3"]}% inside 3 days, when its fare climbs past air's. NER Coach comes out ahead on ${nw.all}%.`, "door-to-door"],
+    ["✈", "Air pricing", "Air holds a flat walk-up price", `Air steps up about 10 days out, then sits near ${money(w["Air (nonstop)"].late)}. Rail keeps climbing into the last week.`, "booking-curves"],
+    ["⇄", "Acela vs NER", "Acela and NER cross over", `Acela Business is at or below the nearest NER Coach on ${inv.true}% of train-days and within $20 on ${inv.near}%, mostly 2 to 4 weeks out on weekend, early-morning and evening trains.`, "acela-ner"],
+    ["☼", "Off-peak", "NER's off-peak is midweek", "Booked early, NER Coach is cheapest Tuesday to Thursday and on late evenings, and most expensive on Fridays and Sundays.", "when-to-travel"],
+    ["▰", "Car", "Parking and tolls make driving expensive", "Fuel is about a quarter of a Manhattan car trip. Solo travelers save with rail; groups of four drive unless the fare drops a long way.", "car"],
   ];
-  document.getElementById("findings").innerHTML = f.map(([tag, h, t, v]) => `<div class="finding"><span class="tag">${tag}</span><h3>${h}</h3><p>${t}</p><a href="#${v}">Open the view →</a></div>`).join("");
+  document.getElementById("findings").innerHTML = f.map(([icon, tag, h, t, v]) => `<div class="finding"><div class="finding-top"><span class="finding-icon" aria-hidden="true">${icon}</span><span class="tag">${tag}</span></div><h3>${h}</h3><p>${t}</p><a href="#${v}">Open the view →</a></div>`).join("");
 }
 
 function renderCurves() {
-  const ds = PRODUCTS.map(p => {
-    const col = css(COLOR_VAR[p]);
-    return { label: p, data: D.curves[`${p}|${state.cDir}|${state.cDay}|${state.cPeriod}`].slice().reverse(),
-             borderColor: col, backgroundColor: col, pointRadius: 3, pointHoverRadius: 5, borderWidth: 2, spanGaps: true, tension: 0.2 };
+  const ds = DETAIL_PRODUCTS.map(p => {
+    const col = DETAIL_COLORS[p];
+    const values = DETAIL_CURVES[`${p}|${state.cDir}|${state.cDay}|${state.cPeriod}`] || Array(28).fill(null);
+    return { label: p, data: values.slice().reverse(),
+             borderColor: col, backgroundColor: col, pointRadius: 3.5, pointHoverRadius: 6, pointHitRadius: 10, borderWidth: 2.2,
+             spanGaps: true, tension: 0.2, hidden: !state.cVisible.has(p) };
   });
   const labels = Array.from({length: 28}, (_, i) => 28 - i);
   const o = baseOptions("median one-way fare ($)", "days before departure");
   o.scales.y.ticks.callback = v => "$" + v;
-  o.plugins.tooltip.callbacks = { title: items => `${items[0].label} days before departure`, label: i => ` ${i.dataset.label}: ${money(i.raw)}` };
+  o.plugins.tooltip.callbacks = { title: items => `${items[0].dataset.label} · ${items[0].label} days before departure`, label: i => ` ${i.dataset.label}: ${money(i.raw)}` };
   draw("curveChart", { type: "line", data: { labels, datasets: ds }, options: o });
-  document.getElementById("curveLegend").innerHTML = PRODUCTS.map(p => `<span><i style="background:var(${COLOR_VAR[p]})"></i>${p}</span>`).join("");
+  const groups = [
+    ["Airlines", DETAIL_PRODUCTS.filter(p => p.startsWith("Air - "))],
+    ["Amtrak · Rail", DETAIL_PRODUCTS.filter(p => p.startsWith("Amtrak - "))],
+    ["Bus operators", DETAIL_PRODUCTS.filter(p => p.startsWith("Bus - "))]
+  ];
+  document.getElementById("curveLegend").innerHTML = groups.map(([heading, products]) =>
+    `<div class="legend-group"><h3>${heading}</h3>${products.map(p => {
+      const i = DETAIL_PRODUCTS.indexOf(p);
+      const label = p.replace("Air - ", "").replace("Amtrak - ", "").replace("Bus - ", "");
+      return `<button type="button" class="legend-toggle" data-line="${i}" aria-pressed="${state.cVisible.has(p)}"><i style="background:${DETAIL_COLORS[p]}"></i><span>${label}</span></button>`;
+    }).join("")}</div>`
+  ).join("");
+  const syncLineButtons = () => document.querySelectorAll("#curveLegend [data-line]").forEach(btn => {
+    const p = DETAIL_PRODUCTS[Number(btn.dataset.line)];
+    btn.setAttribute("aria-pressed", String(state.cVisible.has(p)));
+  });
+  document.querySelectorAll("#curveLegend [data-line]").forEach(btn => btn.addEventListener("click", () => {
+    const i = Number(btn.dataset.line), product = DETAIL_PRODUCTS[i];
+    if (state.cVisible.has(product)) state.cVisible.delete(product); else state.cVisible.add(product);
+    charts.curveChart.setDatasetVisibility(i, state.cVisible.has(product));
+    charts.curveChart.update();
+    syncLineButtons();
+  }));
+  document.getElementById("showAllLines").onclick = () => {
+    state.cVisible = new Set(DETAIL_PRODUCTS);
+    DETAIL_PRODUCTS.forEach((p, i) => charts.curveChart.setDatasetVisibility(i, true));
+    charts.curveChart.update(); syncLineButtons();
+  };
+  document.getElementById("hideAllLines").onclick = () => {
+    state.cVisible.clear();
+    DETAIL_PRODUCTS.forEach((p, i) => charts.curveChart.setDatasetVisibility(i, false));
+    charts.curveChart.update(); syncLineButtons();
+  };
   document.getElementById("curveNote").textContent = state.cPeriod === "holiday"
-    ? "Major holiday week (Nov 24 to 30): our searches so far only reach about 15 days out for these dates, so the left of the chart stays empty until later data is added."
-    : "Normal travel dates only. Gaps mean too few fares at that point.";
+    ? "DC to NYC only · Major holiday week. Toggle each provider or fare class above to show or hide its line; gaps mean no fare value was available at that booking window."
+    : "DC to NYC only · Normal travel dates. Toggle each provider or fare class above to show or hide its line; gaps mean no fare value was available at that booking window.";
 }
 
 function renderHeat() {
