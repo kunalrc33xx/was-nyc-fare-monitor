@@ -257,6 +257,7 @@ h3 { font-weight:650; letter-spacing:-.018em; }
       <a href="#acela-ner"><span class="nav-icon" aria-hidden="true">⇄</span> Acela vs NER</a>
       <a href="#door-to-door"><span class="nav-icon" aria-hidden="true">⌖</span> Door to door</a>
       <a href="#car"><span class="nav-icon" aria-hidden="true">🚘</span> Car or train</a>
+      <a href="#ai-agents"><span class="nav-icon" aria-hidden="true">✦</span> AI agents</a>
     </nav>
   </div>
 </header>
@@ -436,6 +437,80 @@ h3 { font-weight:650; letter-spacing:-.018em; }
     <p class="note" id="carNote"></p>
   </div>
 </section>
+<section data-view="ai-agents" hidden>
+  <style>
+    section[data-view="ai-agents"] .ai-flag { display:inline-block; font:600 0.68rem var(--font-mono); letter-spacing:0.08em; text-transform:uppercase; color:var(--warn); border:1px solid rgba(250,178,25,.45); border-radius:6px; padding:2px 8px; margin-top:8px; }
+    section[data-view="ai-agents"] td { white-space:normal; text-align:left; vertical-align:top; }
+    section[data-view="ai-agents"] th { text-align:left; }
+    section[data-view="ai-agents"] td.ok { color:#5fd35f; font-weight:600; white-space:nowrap; }
+    section[data-view="ai-agents"] td.part { color:var(--warn); font-weight:600; white-space:nowrap; }
+    section[data-view="ai-agents"] ul { margin:0; padding-left:18px; display:grid; gap:8px; max-width:74ch; }
+    section[data-view="ai-agents"] .src a { color:var(--accent); }
+    section[data-view="ai-agents"] .src li { color:var(--faint); font-size:0.85rem; }
+  </style>
+  <div>
+    <div class="eyebrow"><span class="section-icon" aria-hidden="true">✦</span> AI agents</div>
+    <h2>AI agents plan travel, but rarely book it yet</h2>
+    <p class="lede">Most US travelers now use AI to plan trips, but only about 1 to 2% of bookings go through an AI platform. To test how an agent sees this corridor, we asked Meta's Muse to price Washington to New York for four days, and compared its answer with our fare data.</p>
+    <span class="ai-flag">Outside research, not our fare data</span>
+  </div>
+  <div class="tiles">
+    <div class="tile"><span class="k">US travelers using AI for a trip</span><span class="v">56%</span><span class="s">first half of 2026, up from 33% a year earlier (Phocuswright)</span></div>
+    <div class="tile"><span class="k">AI traffic to US travel sites</span><span class="v">+119%</span><span class="s">year over year, July 2026 (Adobe)</span></div>
+    <div class="tile"><span class="k">AI visitors' conversion gap</span><span class="v">-1%</span><span class="s">vs other visitors, July 2026; was -47% a year earlier (Adobe)</span></div>
+    <div class="tile"><span class="k">Booked through an AI platform</span><span class="v">2%</span><span class="s">of US travelers; 8% counting Google AI Mode (Phocuswright, Nov 2026)</span></div>
+  </div>
+  <div class="panel">
+    <div>
+      <div class="eyebrow">Planning vs booking</div>
+      <h3>AI shapes the search, not yet the sale</h3>
+      <p class="note">Each bar is measured differently: the first four are shares of US travelers, the last two are company figures. Read them as orders of magnitude, not one series.</p>
+    </div>
+    <div class="chart short"><canvas id="aiGapChart" role="img" aria-label="Planning with AI vs booking through AI: 56% used AI for a trip, 52% to plan, 8% booked via AI including Google AI Mode, 2% via an AI platform, about 1% of Eurostar web bookings, under 1% of Booking.com room nights">Used AI for a trip 56%; used AI to plan 52%; booked via AI incl. Google AI Mode 8%; booked through an AI platform 2%; Eurostar web bookings from AI about 1%; Booking.com room nights from AI under 1%.</canvas></div>
+  </div>
+  <div class="panel">
+    <div>
+      <div class="eyebrow">Muse check</div>
+      <h3>An AI agent found 7 of our 9 patterns</h3>
+      <p class="lede">Muse priced every train and nonstop flight, Friday Dec 4 to Monday Dec 7, 2026, both directions, checked on Dec 3 (1 to 4 days out). One snapshot, not a sample.</p>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Our finding</th><th>What Muse found</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Air is one price near departure, about $208 to $218</td><td>$198.40 on almost every flight; $212.40 on Sunday</td><td class="ok">Matches</td></tr>
+        <tr><td>NER Coach is usually cheaper than the nearest flight</td><td>The train was cheaper on 7 of 8 day-and-direction checks</td><td class="ok">Matches</td></tr>
+        <tr><td>Each Acela is priced on its own</td><td>Acela from $111 to $498 across the same four days</td><td class="ok">Matches</td></tr>
+        <tr><td>The cheapest Acela of the day beats the cheapest flight</td><td>Monday DC to NY Acela at $111 vs $198.40 to fly</td><td class="ok">Matches</td></tr>
+        <tr><td>Acela sometimes costs less than NER Coach</td><td>Acela 2120 at $111 vs NER Coach at $116, Monday from DC</td><td class="ok">Matches</td></tr>
+        <tr><td>Peak and off-peak by day, hour and direction</td><td>DC to NY evenings $111 to $139; Friday DC to NY and all Sunday Acelas $270 to $409</td><td class="ok">Matches</td></tr>
+        <tr><td>NER Coach peaks on Fridays and Sundays</td><td>$197 to $240 on Friday and Sunday vs $116 on Monday</td><td class="ok">Matches</td></tr>
+        <tr><td>Weekday Acela before 4pm runs 1.4 to 1.6x the flight</td><td>True on Friday ($327); Monday DC to NY morning Acela was $139, below the flight</td><td class="part">Partly</td></tr>
+        <tr><td>No NER Coach sell-outs on normal days since Nov 16</td><td>NER Coach sold out on one New York train on Sunday Dec 6</td><td class="part">Partly</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Where Muse went wrong: it judged speed mostly on airport-to-airport time. It put a Friday 11:14am DCA to JFK flight "in Manhattan around 1:15pm"; with airport exit and the ride into Midtown, our door-to-door model puts it closer to 2pm, against 2:34pm by train.</p>
+  </div>
+  <div class="panel">
+    <div><div class="eyebrow">What it means for Amtrak</div><h3>Be the option an agent recommends</h3></div>
+    <ul>
+      <li>Agents mostly shape the choice today; bookings through them are about 1 to 2% of the market. Being recommended matters more than being bookable inside the agent.</li>
+      <li>Give agents door-to-door time and afternoon on-time data, so they stop comparing a 3-hour train ride with a 1.5-hour flight.</li>
+      <li>Tag traffic from AI agents and measure it, then decide on a deeper booking integration once that share grows.</li>
+    </ul>
+  </div>
+  <div class="panel src">
+    <div class="eyebrow">Sources</div>
+    <ul>
+      <li><a href="https://business.adobe.com/blog/us-consumers-are-embracing-llms-to-make-travel-plans" target="_blank" rel="noopener">Adobe: AI traffic to US travel sites, July 2026</a></li>
+      <li><a href="https://www.phocuswire.com/news/online/shift-travel-behavior-ai-surge-phocuswright-research" target="_blank" rel="noopener">Phocuswright: The AI Surge, 2026</a></li>
+      <li><a href="https://www.traveldailynews.com/statistics-trends/ai-in-travel-phocuswright-conference-2026/" target="_blank" rel="noopener">Phocuswright Conference 2026: planning vs booking through AI</a></li>
+      <li><a href="https://www.phocuswire.com/news/finance/booking-holdings-q3-2026-earnings" target="_blank" rel="noopener">Booking Holdings Q3 2026 earnings: AI referrals</a></li>
+      <li><a href="https://www.breakingtravelnews.com/news/article/eurostar-becomes-first-rail-operator-to-launch-an-app-in-chatgpt-across-eur/" target="_blank" rel="noopener">Eurostar: bookings from AI apps, May to July 2026</a></li>
+      <li>Muse price check: our own test, run Dec 3, 2026, prices as Muse reported them</li>
+    </ul>
+  </div>
+</section>
+
 </main>
 
 <footer class="wrap">
@@ -705,4 +780,25 @@ window.addEventListener("hashchange", () => show(location.hash.slice(1)));
 
 if (window.Chart) { Chart.defaults.font.family = "Inter, Segoe UI, system-ui, sans-serif"; Chart.defaults.color = css("--muted"); }
 chips(); renderAll(); show(location.hash.slice(1));
+</script>
+
+<script>
+(function () {
+  try {
+    if (typeof VIEWS !== "undefined" && !VIEWS.includes("ai-agents")) VIEWS.push("ai-agents");
+    const labels = ["Used AI for a trip", "Used AI to plan a trip", ["Booked via AI,", "incl. Google AI Mode"], ["Booked through", "an AI platform"], ["Eurostar web", "bookings from AI"], ["Booking.com room", "nights from AI"]];
+    const vals = [56, 52, 8, 2, 0.9, 0.6];
+    const shown = ["56%", "52%", "8%", "2%", "~1%", "<1%"];
+    const plan = css("--faint") || "#9eafc4", book = css("--acela") || "#4d91dc", fg = css("--fg") || "#f0f5fb", grid = css("--line-soft") || "#344b67";
+    const endLabels = { id: "aiEndLabels", afterDatasetsDraw(c) { const x = c.ctx, m = c.getDatasetMeta(0); x.save(); x.font = "600 12px IBM Plex Mono, monospace"; x.fillStyle = fg; x.textBaseline = "middle"; m.data.forEach((b, i) => x.fillText(shown[i], b.x + 6, b.y)); x.restore(); } };
+    draw("aiGapChart", { type: "bar",
+      data: { labels, datasets: [{ data: vals, backgroundColor: vals.map((v, i) => i < 2 ? plan : book), borderRadius: { topRight: 4, bottomRight: 4 }, borderSkipped: "start", barThickness: 20 }] },
+      options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, layout: { padding: { right: 44 } },
+        plugins: { legend: { display: false }, tooltip: { callbacks: { label: t => shown[t.dataIndex] } } },
+        scales: { x: { min: 0, max: 60, grid: { color: grid }, border: { display: false }, ticks: { callback: v => v + "%", stepSize: 20 } },
+                  y: { grid: { display: false } } } },
+      plugins: [endLabels] });
+    if (location.hash === "#ai-agents") show("ai-agents");
+  } catch (e) { console.error("ai-agents tab", e); }
+})();
 </script>
